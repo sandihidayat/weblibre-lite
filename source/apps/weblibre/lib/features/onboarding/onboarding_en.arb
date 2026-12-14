@@ -1,0 +1,507 @@
+{
+  "@@locale": "en",
+
+  "onboarding_actionPrevious": "Previous",
+  "@onboarding_actionPrevious": {
+    "description": "Button at the bottom of the first-run setup that goes back to the previous page."
+  },
+  "onboarding_actionNext": "Next",
+  "@onboarding_actionNext": {
+    "description": "Button at the bottom of the first-run setup that goes to the next page."
+  },
+  "onboarding_restoreTargetUnreadable": "This profile could not be read, so nothing can be restored into it.",
+  "@onboarding_restoreTargetUnreadable": {
+    "description": "Error message when restoring a backup during first-run setup fails because the current profile's data could not be read."
+  },
+
+  "onboarding_welcomeBackTitle": "Welcome back!",
+  "@onboarding_welcomeBackTitle": {
+    "description": "Heading of the first-run welcome page when the user has used WebLibre before (e.g. after a major update)."
+  },
+  "onboarding_welcomeTitle": "Welcome to WebLibre",
+  "@onboarding_welcomeTitle": {
+    "description": "Heading of the first-run welcome page for a new user. WebLibre is the app name."
+  },
+  "onboarding_modeRestoreTitle": "Restore from backup",
+  "@onboarding_modeRestoreTitle": {
+    "description": "Button on the first-run welcome page: replace this new profile with a profile from a backup file made earlier."
+  },
+  "onboarding_modeRestoreSubtitle": "Import a profile from an encrypted backup file.",
+  "@onboarding_modeRestoreSubtitle": {
+    "description": "Explanation under the \"Restore from backup\" button on the welcome page."
+  },
+  "onboarding_updateNoticeTitle": "A lot has changed!",
+  "@onboarding_updateNoticeTitle": {
+    "description": "Heading of a notice on the welcome page shown to existing users after a major update."
+  },
+  "onboarding_updateNoticeBody": "This update changes a lot. The next pages walk you through your settings.",
+  "@onboarding_updateNoticeBody": {
+    "description": "Body of the notice shown to existing users after a major update, asking them to go through the setup pages again."
+  },
+  "onboarding_updateNoticeExtensions": "Some extensions may need a second look after this update.",
+  "@onboarding_updateNoticeExtensions": {
+    "description": "Point in the update notice: some browser extensions may need to be checked, because carrying them over to the new version has known problems."
+  },
+  "onboarding_updateNoticeSettingsPreserved": "Your settings stay as they are unless you change them here.",
+  "@onboarding_updateNoticeSettingsPreserved": {
+    "description": "Point in the update notice: going through setup does not change existing settings; only what the user changes on these pages changes."
+  },
+  "onboarding_eulaAcceptance": "I have read and accept the <eula>EULA</eula> and <privacy>Privacy Policy</privacy>.",
+  "@onboarding_eulaAcceptance": {
+    "description": "Checkbox on the welcome page that must be ticked to continue. The text between <eula>…</eula> and <privacy>…</privacy> becomes a tappable link to the license agreement and the privacy policy; keep both tag pairs and translate the text inside them. EULA is short for End User License Agreement."
+  },
+  "onboarding_privacyPolicy": "Privacy Policy",
+  "@onboarding_privacyPolicy": {
+    "description": "Title of the page showing the full privacy policy."
+  },
+  "onboarding_eulaDocumentTitle": "End User License Agreement",
+  "@onboarding_eulaDocumentTitle": {
+    "description": "Title of the page showing the full license agreement."
+  },
+  "onboarding_aiFeaturesTitle": "AI features",
+  "@onboarding_aiFeaturesTitle": {
+    "description": "Heading of the page shown once after an update to people who set WebLibre up before the on-device AI features existed. The page only offers to turn those features on."
+  },
+  "onboarding_aiUseOnDeviceTitle": "Use on-device AI",
+  "@onboarding_aiUseOnDeviceTitle": {
+    "description": "Switch that turns the on-device AI models on, not only shows their settings. Used in the onboarding's Customize step, right under the visibility switch named \"On-device AI\", and as a goal on the \"Your setup\" step, where it is off in every preset until the user turns it on."
+  },
+  "onboarding_aiOnDeviceSubtitle": "Suggests how to group and name your tabs, right on this device",
+  "@onboarding_aiOnDeviceSubtitle": {
+    "description": "Explanation under the on-device AI switch. Containers are separate browsing identities; the AI suggests topics for them and which tabs belong together."
+  },
+  "onboarding_aiWarningTitle": "Things to keep in mind",
+  "@onboarding_aiWarningTitle": {
+    "description": "Heading of the notice box listing things to know about the AI features."
+  },
+  "onboarding_aiWarningPoint1": "WebLibre reads the titles of your open tabs and suggests which container each one belongs in and what to call it.",
+  "@onboarding_aiWarningPoint1": {
+    "description": "Bullet point in the AI notice box."
+  },
+  "onboarding_aiWarningPoint2": "AI features run entirely on this device, and all data stays on it.",
+  "@onboarding_aiWarningPoint2": {
+    "description": "Bullet point in the AI notice box. The AI runs entirely on the device and all of its data stays there."
+  },
+  "onboarding_aiWarningPoint3": "AI can sometimes make mistakes, so please review suggested group names and tab selections.",
+  "@onboarding_aiWarningPoint3": {
+    "description": "Bullet point in the AI notice box."
+  },
+  "onboarding_searchDefaultProviderLabel": "Search engine",
+  "@onboarding_searchDefaultProviderLabel": {
+    "description": "Label above the choice of default search engine."
+  },
+  "onboarding_searchMore": "All search engines",
+  "@onboarding_searchMore": {
+    "description": "Button after the suggested search engines on the onboarding basics step that opens a search across all available search engines, to pick one that is not suggested."
+  },
+  "onboarding_searchDefaultAutocompleteLabel": "Search suggestions",
+  "@onboarding_searchDefaultAutocompleteLabel": {
+    "description": "Label of the dropdown on the onboarding Search step that chooses the service suggesting search terms while typing."
+  },
+  "onboarding_searchLoadFailedTitle": "Could not load search engines",
+  "@onboarding_searchLoadFailedTitle": {
+    "description": "Error heading when the list of search engines could not be loaded."
+  },
+
+  "onboarding_dohTitle": "Secure DNS",
+  "@onboarding_dohTitle": {
+    "description": "Title of the setup row that opens the secure DNS (DNS over HTTPS) options, and of the page it opens. Use the plain term people know from their phone or other browsers."
+  },
+
+  "onboarding_permissionsTitle": "Permissions",
+  "@onboarding_permissionsTitle": {
+    "description": "Heading of the first-run setup page for Android permissions."
+  },
+  "onboarding_permissionsNotificationsTitle": "Notifications",
+  "@onboarding_permissionsNotificationsTitle": {
+    "description": "Switch that asks Android for permission to show notifications."
+  },
+  "onboarding_permissionsNotificationsSubtitle": "Lets WebLibre show the progress of downloads",
+  "@onboarding_permissionsNotificationsSubtitle": {
+    "description": "Explanation under the notifications permission switch: lets the browser show the progress of downloads. Not required; do not say it is."
+  },
+  "onboarding_permissionsDefaultBrowserTitle": "Default browser",
+  "@onboarding_permissionsDefaultBrowserTitle": {
+    "description": "Switch that makes WebLibre the device's default browser."
+  },
+  "onboarding_permissionsDefaultBrowserSubtitle": "Set WebLibre as your default browser",
+  "@onboarding_permissionsDefaultBrowserSubtitle": {
+    "description": "Explanation under the default browser switch. WebLibre is the app name."
+  },
+  "onboarding_privacyBrowserLanguagesTitle": "Website languages",
+  "@onboarding_privacyBrowserLanguagesTitle": {
+    "description": "Row that opens the settings for which languages websites are told the user prefers."
+  },
+  "onboarding_privacyBrowserLanguagesSubtitle": "Which languages websites should show you",
+  "@onboarding_privacyBrowserLanguagesSubtitle": {
+    "description": "Explanation under \"Website languages\"."
+  },
+  "onboarding_severalLanguagesTitle": "Several languages set",
+  "@onboarding_severalLanguagesTitle": {
+    "description": "Heading of a warning shown when several preferred languages are set, which makes the browser easier to recognize."
+  },
+  "onboarding_multipleLanguagesWarning": "{count, plural, other{Your browser is set to {count} languages ({locales}).}} Websites can use this combination to recognize you.",
+  "@onboarding_multipleLanguagesWarning": {
+    "description": "Warning body. count is the number of configured languages; locales is a comma-separated list of language names in the UI language, such as \"English (United States), German (Germany)\". Avoid the technical term \"fingerprinting\": say plainly that websites can recognize the user.",
+    "placeholders": {
+      "count": { "type": "int" },
+      "locales": { "type": "String" }
+    }
+  },
+  "onboarding_multipleLanguagesSuggestion": "Keeping only one language makes you harder to tell apart.",
+  "@onboarding_multipleLanguagesSuggestion": {
+    "description": "Suggestion in the language warning: one language makes the browser harder to tell apart from others. Plain wording, no technical terms."
+  },
+  "onboarding_reviewLanguages": "Review languages",
+  "@onboarding_reviewLanguages": {
+    "description": "Button in the language warning that opens the language settings."
+  },
+  "onboarding_webEngineHardeningTitle": "Recommended security settings",
+  "@onboarding_webEngineHardeningTitle": {
+    "description": "Switch that applies WebLibre's recommended security settings to the browser engine (Gecko). Name the settings by who recommends them, not by comparison (\"stricter\" than what?)."
+  },
+  "onboarding_webEngineHardeningSubtitle": "Turns on every security setting WebLibre recommends",
+  "@onboarding_webEngineHardeningSubtitle": {
+    "description": "Explanation under the web engine hardening switch."
+  },
+  "onboarding_fingerprintProtectionTitle": "Hide details that identify this device",
+  "@onboarding_fingerprintProtectionTitle": {
+    "description": "Switch that turns on the strict set of protections against browser fingerprinting (identifying a browser by its unique characteristics)."
+  },
+  "onboarding_fingerprintProtectionSubtitle": "Websites then see common values, which makes you harder to recognize without cookies (fingerprinting)",
+  "@onboarding_fingerprintProtectionSubtitle": {
+    "description": "Subtitle of the switch that turns on strong fingerprinting protection: websites get common values instead of this device's own, so it is harder to recognize. \"Fingerprinting\" in brackets is the technical term, kept so people can find it in Settings."
+  },
+  "onboarding_compatibilityWarningTitle": "Some websites may break",
+  "@onboarding_compatibilityWarningTitle": {
+    "description": "Heading of the notice shown when strong fingerprinting protection is turned on during setup."
+  },
+  "onboarding_fingerprintWarningPoint1": "This changes over 60 details websites can read, like how graphics are drawn and which cameras and microphones are connected.",
+  "@onboarding_fingerprintWarningPoint1": {
+    "description": "Bullet point in the fingerprint protection warning. Canvas, navigator and media devices are names of web technologies that websites read to identify browsers."
+  },
+  "onboarding_fingerprintWarningPoint2": "If a website does not work properly, you can adjust individual protections in Settings.",
+  "@onboarding_fingerprintWarningPoint2": {
+    "description": "Bullet point in the fingerprint protection warning."
+  },
+  "onboarding_blockAllLocalNetworkTitle": "Ask before local connections",
+  "@onboarding_blockAllLocalNetworkTitle": {
+    "description": "Switch: every website must ask before it connects to apps on this device (localhost) or to devices on the local network, not only known trackers. Apps listening on the device have been used to track people across websites."
+  },
+  "onboarding_blockAllLocalNetworkSubtitle": "Websites must ask before connecting to apps on this device or devices on your network",
+  "@onboarding_blockAllLocalNetworkSubtitle": {
+    "description": "Explanation under the switch that requires permission for local connections: apps on this device (localhost) and devices on the local network such as routers."
+  },
+
+  "onboarding_toolbarLayoutTitle": "Toolbar & layout",
+  "@onboarding_toolbarLayoutTitle": {
+    "description": "Row in the Layout & input group of the onboarding's Customize step that opens the arrangement of the browser toolbar and screen layout, and the title of the page it opens."
+  },
+
+  "onboarding_ublockTitle": "uBlock Origin",
+  "@onboarding_ublockTitle": {
+    "description": "Heading of the first-run setup page offering the uBlock Origin ad blocker. Product name; do not translate."
+  },
+  "onboarding_ublockDescription": "uBlock Origin is a browser extension that blocks ads, trackers, pop-ups and known harmful sites.\n\nIt works automatically after installation. You can add more blocking rules in Settings.\n\nCreated by **Raymond Hill**.",
+  "@onboarding_ublockDescription": {
+    "description": "Plain-language description of the uBlock Origin extension on its setup page. Uses Markdown: keep the ** markers around the creator's name. Product and creator names stay unchanged."
+  },
+  "onboarding_ublockInstallTitle": "Install uBlock Origin",
+  "@onboarding_ublockInstallTitle": {
+    "description": "Switch that installs the uBlock Origin browser extension. Product name; do not translate."
+  },
+  "onboarding_ublockInstallSubtitle": "Blocks ads, trackers and harmful sites",
+  "@onboarding_ublockInstallSubtitle": {
+    "description": "Subtitle of the setup switch that installs the uBlock Origin extension."
+  },
+  "onboarding_ublockApplyDefaultsTitle": "Use recommended filters",
+  "@onboarding_ublockApplyDefaultsTitle": {
+    "description": "Switch, available once uBlock Origin is being installed: apply WebLibre's recommended uBlock Origin settings."
+  },
+  "onboarding_ublockApplyDefaultsSubtitle": "Also hides cookie banners, social media buttons and other annoyances",
+  "@onboarding_ublockApplyDefaultsSubtitle": {
+    "description": "Explanation under \"Use recommended filters\": the extra uBlock Origin filter lists WebLibre recommends also hide cookie notices, social media widgets and other annoyances."
+  },
+  "onboarding_presetTitle": "How much should WebLibre show?",
+  "@onboarding_presetTitle": {
+    "description": "Title of the onboarding step where the user picks a setup preset (Just browsing, Tinkerer, Expert)."
+  },
+  "onboarding_presetAverageTitle": "Just browsing",
+  "@onboarding_presetAverageTitle": {
+    "description": "Playful name of the simplest setup preset, for people who just want to browse privately. Keep it short and light."
+  },
+  "onboarding_presetAverageSubtitle": "I want it private, not complicated",
+  "@onboarding_presetAverageSubtitle": {
+    "description": "One-line line under the \"Just browsing\" preset name, written as something the user would say about themselves (first person) so they recognise themselves in it."
+  },
+  "onboarding_presetAveragePoint1": "Tabs, bookmarks, history and reader mode",
+  "@onboarding_presetAveragePoint1": {
+    "description": "First thing the \"Just browsing\" preset shows, listed on its card."
+  },
+  "onboarding_presetAveragePoint2": "Blocks ads and trackers with uBlock Origin",
+  "@onboarding_presetAveragePoint2": {
+    "description": "Second thing the \"Just browsing\" preset shows. uBlock Origin is a product name."
+  },
+  "onboarding_presetAveragePoint3": "Search shortcuts, extensions and page translation",
+  "@onboarding_presetAveragePoint3": {
+    "description": "Third thing the \"Just browsing\" preset shows."
+  },
+  "onboarding_presetAveragePoint4": "Firefox Sync with your other devices",
+  "@onboarding_presetAveragePoint4": {
+    "description": "Fourth thing the \"Just browsing\" preset shows. Firefox Sync is a product name."
+  },
+  "onboarding_presetAdvancedTitle": "Tinkerer",
+  "@onboarding_presetAdvancedTitle": {
+    "description": "Playful name of the middle setup preset, for people who enjoy adjusting things. Prefer a gender-neutral word or phrase."
+  },
+  "onboarding_presetAdvancedSubtitle": "I like setting things up my way",
+  "@onboarding_presetAdvancedSubtitle": {
+    "description": "One-line line under the \"Tinkerer\" preset name, written as something the user would say about themselves (first person)."
+  },
+  "onboarding_presetAdvancedPoint1": "Containers and isolated tabs for separate cookies and logins",
+  "@onboarding_presetAdvancedPoint1": {
+    "description": "First thing the \"Tinkerer\" preset adds, listed on its card."
+  },
+  "onboarding_presetAdvancedPoint2": "Tor, VPN and proxy connections",
+  "@onboarding_presetAdvancedPoint2": {
+    "description": "Second thing the \"Tinkerer\" preset adds."
+  },
+  "onboarding_presetAdvancedPoint3": "Tree tabs, gestures and toolbar & menu customization",
+  "@onboarding_presetAdvancedPoint3": {
+    "description": "Third thing the \"Tinkerer\" preset adds."
+  },
+  "onboarding_presetAdvancedPoint4": "Advanced privacy settings and on-device AI controls",
+  "@onboarding_presetAdvancedPoint4": {
+    "description": "Fourth thing the \"Tinkerer\" preset adds: the advanced privacy settings, and the settings for on-device AI. AI itself stays off until the user turns it on, so this names the controls, not AI turned on."
+  },
+  "onboarding_presetExpertTitle": "Expert",
+  "@onboarding_presetExpertTitle": {
+    "description": "Name of the setup preset that shows everything. Prefer a gender-neutral form."
+  },
+  "onboarding_presetExpertSubtitle": "I want every setting and control",
+  "@onboarding_presetExpertSubtitle": {
+    "description": "One-line summary under the \"Expert\" preset name, written in the first person like the other two presets' lines: this preset shows every setting and advanced control."
+  },
+  "onboarding_presetExpertPoint1": "Engine hardening groups and fingerprinting overrides",
+  "@onboarding_presetExpertPoint1": {
+    "description": "First thing the \"Expert\" preset adds, listed on its card."
+  },
+  "onboarding_presetExpertPoint2": "Per-container routing, DNS override and multiple tunnels",
+  "@onboarding_presetExpertPoint2": {
+    "description": "Second thing the \"Expert\" preset adds."
+  },
+  "onboarding_presetExpertPoint3": "JavaScript, user agent and certificate controls",
+  "@onboarding_presetExpertPoint3": {
+    "description": "Third thing the \"Expert\" preset adds."
+  },
+  "onboarding_yourSetupTitle": "Your setup",
+  "@onboarding_yourSetupTitle": {
+    "description": "Title of the onboarding summary step listing what is on and what is hidden."
+  },
+  "onboarding_yourSetupProtections": "Tracker blocking and encrypted connections",
+  "@onboarding_yourSetupProtections": {
+    "description": "Row on the setup summary: tracking protection, HTTPS-Only Mode and secure DNS are on, said in plain words."
+  },
+  "onboarding_yourSetupLocalNetwork": "Websites ask before local connections",
+  "@onboarding_yourSetupLocalNetwork": {
+    "description": "Row on the setup summary: websites ask before connecting to apps on this device or to devices on the local network. Same idea as onboarding_blockAllLocalNetworkTitle."
+  },
+  "onboarding_yourSetupHistoryRetention": "History is kept for {days, plural, =1{1 day} other{{days} days}}",
+  "@onboarding_yourSetupHistoryRetention": {
+    "description": "Summary line: how long browsing history is kept before it is deleted automatically.",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "onboarding_yourSetupHiddenForNowTitle": "Hidden for now",
+  "@onboarding_yourSetupHiddenForNowTitle": {
+    "description": "Onboarding \"Your setup\" step: heading above the features the setup hides. Each row opens Customize at the switch that shows it; \"for now\" says this can change later."
+  },
+  "onboarding_presetChangeLater": "You can show or hide features anytime in Settings > Feature Control.",
+  "@onboarding_presetChangeLater": {
+    "description": "Hint under the three preset cards on the onboarding, so the choice does not feel final. \"Settings > Feature Control\" is the path to the settings screen of that name (settings_categoryFeatureControlTitle); use the same names."
+  },
+  "onboarding_presetAdvancedIncludes": "Everything in Just browsing, plus:",
+  "@onboarding_presetAdvancedIncludes": {
+    "description": "Lead-in line on the \"Tinkerer\" preset card, above the list of what it adds. \"Just browsing\" is the name of the first preset (onboarding_presetAverageTitle); use the same translation."
+  },
+  "onboarding_presetExpertIncludes": "Everything in Tinkerer, plus:",
+  "@onboarding_presetExpertIncludes": {
+    "description": "Lead-in line on the \"Expert\" preset card, above the list of what it adds. \"Tinkerer\" is the name of the second preset (onboarding_presetAdvancedTitle); use the same translation."
+  },
+  "onboarding_goalKeepAccountsApart": "Keep accounts apart",
+  "@onboarding_goalKeepAccountsApart": {
+    "description": "Goal switch on the \"Your setup\" step: shows containers."
+  },
+  "onboarding_goalLockBrowser": "Lock the browser",
+  "@onboarding_goalLockBrowser": {
+    "description": "Goal switch on the \"Your setup\" step: when on, the lock setup of this profile opens once setup is done."
+  },
+  "onboarding_goalSetUpConnections": "Set up Tor, a VPN or a proxy",
+  "@onboarding_goalSetUpConnections": {
+    "description": "Goal switch on the \"Your setup\" step: when on, the connection settings (Tor, VPN and proxies) open once setup is done, and those controls are shown. It does not connect anything. Tor and VPN stay untranslated."
+  },
+  "onboarding_goalSyncDevices": "Sync with my other devices",
+  "@onboarding_goalSyncDevices": {
+    "description": "Goal switch on the \"Your setup\" step: when on, Firefox Sync sign-in opens once setup is done. Firefox Sync is a product name."
+  },
+  "onboarding_goalKeepAccountsApartSubtitle": "Use several accounts on the same site, each in its own container",
+  "@onboarding_goalKeepAccountsApartSubtitle": {
+    "description": "Explanation under the \"Keep accounts apart\" switch on the \"Your setup\" step. Turning it on shows containers (separate browsing identities)."
+  },
+  "onboarding_goalLockBrowserSubtitle": "Set up a device lock or password when you tap Done",
+  "@onboarding_goalLockBrowserSubtitle": {
+    "description": "Explanation under the \"Lock the browser\" switch on the \"Your setup\" step. When on, the profile lock setup opens once the user taps Done (\"Done\" is the button label, common_done)."
+  },
+  "onboarding_goalSetUpConnectionsSubtitle": "Opens connection setup when you tap Done. Nothing connects until you start it.",
+  "@onboarding_goalSetUpConnectionsSubtitle": {
+    "description": "Explanation under the \"Set up Tor, a VPN or a proxy\" switch on the \"Your setup\" step: the connection settings open when the user taps Done (common_done), and no connection starts until the user starts one there."
+  },
+  "onboarding_goalSyncDevicesSubtitle": "Sign in to Firefox Sync when you tap Done",
+  "@onboarding_goalSyncDevicesSubtitle": {
+    "description": "Explanation under the \"Sync with my other devices\" switch on the \"Your setup\" step: sign-in opens when the user taps Done (common_done). Firefox Sync is a product name."
+  },
+  "onboarding_customizeGroupPrivacy": "Privacy & security",
+  "@onboarding_customizeGroupPrivacy": {
+    "description": "Group heading on the Customize screen."
+  },
+  "onboarding_customizeGroupTabs": "Tabs & profiles",
+  "@onboarding_customizeGroupTabs": {
+    "description": "Group heading on the Customize screen."
+  },
+  "onboarding_customizeGroupConnections": "Connections",
+  "@onboarding_customizeGroupConnections": {
+    "description": "Group heading on the Customize screen."
+  },
+  "onboarding_customizeGroupLayout": "Layout & input",
+  "@onboarding_customizeGroupLayout": {
+    "description": "Group heading on the Customize screen."
+  },
+  "onboarding_customizeSaveFailed": "Could not save which features are shown. Try again.",
+  "@onboarding_customizeSaveFailed": {
+    "description": "Error snackbar on Customize and Settings > Feature Control when showing or hiding features could not be saved (for example, the device storage is full). Nothing changed."
+  },
+  "onboarding_customizeGroupOther": "Other features",
+  "@onboarding_customizeGroupOther": {
+    "description": "Heading of the last group on the Customize and Feature Control screens: on-device AI, web app storage and Expert settings."
+  },
+  "onboarding_customizeHomeSections": "Home page sections",
+  "@onboarding_customizeHomeSections": {
+    "description": "Row in the Home & new tab group that opens the section arrangement of the home page."
+  },
+  "onboarding_customizeNewTabSections": "New tab sections",
+  "@onboarding_customizeNewTabSections": {
+    "description": "Row in the Home & new tab group that opens the section arrangement of the new-tab page."
+  },
+  "onboarding_commitFailed": "The setup could not be saved. Try again.",
+  "@onboarding_commitFailed": {
+    "description": "Error shown when saving the onboarding choices fails after tapping Done."
+  },
+  "onboarding_restoreRequiresEula": "Accept the EULA and Privacy Policy first.",
+  "@onboarding_restoreRequiresEula": {
+    "description": "Hint shown under the \"Restore from backup\" button while the terms have not been accepted."
+  },
+  "onboarding_setupStepFailedUBlock": "uBlock Origin could not be installed. WebLibre tries again on the next start.",
+  "@onboarding_setupStepFailedUBlock": {
+    "description": "Message after setup when installing the uBlock Origin extension failed."
+  },
+  "onboarding_setupStepFailedFilters": "The recommended uBlock Origin filters could not be turned on. WebLibre tries again on the next start.",
+  "@onboarding_setupStepFailedFilters": {
+    "description": "Message after setup when applying the optimized uBlock Origin filter lists failed."
+  },
+  "onboarding_setupStepFailedHardening": "Some of the recommended security settings could not be turned on. WebLibre tries again on the next start.",
+  "@onboarding_setupStepFailedHardening": {
+    "description": "Message after setup when the browser engine refused some of the recommended security settings chosen during setup (the \"Recommended security settings\" option, onboarding_webEngineHardeningTitle). The setup still finished; the settings are retried on each start until they apply."
+  },
+  "onboarding_searchStepTitle": "Search",
+  "@onboarding_searchStepTitle": {
+    "description": "Title of the onboarding step that asks for the default search engine and the search suggestion provider."
+  },
+  "onboarding_layoutStepTitle": "Layout",
+  "@onboarding_layoutStepTitle": {
+    "description": "Title of the onboarding step that shows a picture of the browser and asks where the tab bar goes, with optional links to the toolbar, home page and new tab layout screens."
+  },
+  "onboarding_layoutCustomizeFurtherTitle": "Customize further",
+  "@onboarding_layoutCustomizeFurtherTitle": {
+    "description": "Heading on the onboarding Layout step above links to further layout screens (toolbar & layout, home page sections, new tab sections). Invites the user to customize more than the tab bar position chosen above."
+  },
+  "onboarding_layoutReassurance": "Automatic works for most devices. You can change all of this later in Settings.",
+  "@onboarding_layoutReassurance": {
+    "description": "Reassurance under the tab bar position choice on the onboarding Layout step. \"Automatic\" is the name of the first tab bar position option (settings_tabBarPositionAutoLabel); use the same translation."
+  },
+  "onboarding_toolbarLayoutSubtitle": "Buttons, menu, tab bar and auto-hide",
+  "@onboarding_toolbarLayoutSubtitle": {
+    "description": "Subtitle of the \"Toolbar & layout\" link on the onboarding Layout step: what that screen lets you change."
+  },
+  "onboarding_yourChoicesTitle": "Your choices",
+  "@onboarding_yourChoicesTitle": {
+    "description": "Heading on the onboarding \"Your setup\" step above a summary of what was chosen on earlier steps (search engine, search suggestions, tab bar position). Each row opens its step again."
+  },
+  "onboarding_tabBarPositionTitle": "Tab bar position",
+  "@onboarding_tabBarPositionTitle": {
+    "description": "Heading of the tab bar position choice on the onboarding Layout step, and row title in the \"Your choices\" summary of the \"Your setup\" step, where the chosen position is shown below it."
+  },
+  "onboarding_yourChoicesSuggestionsOff": "Off",
+  "@onboarding_yourChoicesSuggestionsOff": {
+    "description": "Value under the \"Search suggestions\" row of the \"Your choices\" summary when no suggestion provider is chosen."
+  },
+  "onboarding_yourSetupOnDoneTitle": "Turned on when you tap Done",
+  "@onboarding_yourSetupOnDoneTitle": {
+    "description": "Heading of the protections on the onboarding \"Your setup\" step. Nothing applies before the user taps Done, so the heading says they turn on then. \"Done\" is the button label (common_done); use the same translation."
+  },
+  "onboarding_ublockInstallOnDoneSubtitle": "Installed when you tap Done; asks for its permissions",
+  "@onboarding_ublockInstallOnDoneSubtitle": {
+    "description": "Subtitle of the \"Install uBlock Origin\" switch on the onboarding \"Your setup\" step. \"Done\" is the button that finishes the onboarding (common_done); use the same translation."
+  },
+  "onboarding_privacySecurityRowSubtitle": "Local connections, fingerprinting, Secure DNS and website languages",
+  "@onboarding_privacySecurityRowSubtitle": {
+    "description": "Subtitle of the \"Privacy & security\" row on the onboarding \"Your setup\" step (shown when the chosen preset skips that step but Advanced privacy was shown afterwards): what the page it opens holds."
+  },
+  "onboarding_addToSetupTitle": "Add to your setup",
+  "@onboarding_addToSetupTitle": {
+    "description": "Heading of the goal switches on the onboarding \"Your setup\" step (keep accounts apart, lock the browser, connections, on-device AI, sync). Each one adds something to the setup, and several open a setup screen once Done is tapped. \"Your setup\" is the step's title (onboarding_yourSetupTitle); use the same term."
+  },
+  "onboarding_showHideFeaturesAction": "Show or hide features",
+  "@onboarding_showHideFeaturesAction": {
+    "description": "Button on the onboarding \"Your setup\" step, and title of the screen it opens, with one switch per group of features that can be shown or hidden."
+  },
+  "onboarding_showHideFeaturesCaption": "While a feature is hidden, its settings use their defaults. Your changes come back when you show it.",
+  "@onboarding_showHideFeaturesCaption": {
+    "description": "Caption under the \"Show or hide features\" button: while a feature is hidden, its settings apply at their default values. Changed settings are not reset: they are kept and apply again when the feature is shown."
+  },
+  "onboarding_dohCurrentSubtitle": "{mode} with {provider}",
+  "@onboarding_dohCurrentSubtitle": {
+    "description": "Subtitle of the Secure DNS row on the onboarding \"Privacy & security\" step: the current protection level (for example \"Increased Protection\") and the DNS resolver it uses (for example \"Quad9\").",
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      },
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "onboarding_presetChangeResetVisibility": "Your show and hide changes were replaced by this choice's defaults.",
+  "@onboarding_presetChangeResetVisibility": {
+    "description": "Snackbar on the onboarding after another preset was picked: features the user had shown or hidden on top of the old preset follow the new one again. Other settings and choices are kept. Shown with an Undo button."
+  },
+  "onboarding_presetChangeStopsApplyingTitle": "Switch to “{preset}”?",
+  "@onboarding_presetChangeStopsApplyingTitle": {
+    "description": "Title of the dialog shown on the onboarding preset step before switching to another preset that hides features whose settings the user changed. {preset} is the name of the preset chosen (for example \"Just browsing\").",
+    "placeholders": {
+      "preset": {
+        "type": "String"
+      }
+    }
+  },
+  "onboarding_presetChangeStopsApplyingContent": "This choice hides features whose settings you changed. While they are hidden, these settings use their defaults. Your changes are kept and apply again when you show them.",
+  "@onboarding_presetChangeStopsApplyingContent": {
+    "description": "Text of that dialog, above the list of changed settings that stop applying. The changes are not lost: they apply again once their features are shown."
+  },
+  "onboarding_presetChangeConfirm": "Switch",
+  "@onboarding_presetChangeConfirm": {
+    "description": "Button of that dialog that switches to the chosen preset."
+  }
+}

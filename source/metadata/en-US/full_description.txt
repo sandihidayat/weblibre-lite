@@ -1,0 +1,40 @@
+<b>A private, personal web environment for Android</b>
+
+WebLibre is an independent, privacy-focused browser built on Mozilla's Gecko engine, the engine used by Firefox. It brings browsing and web apps together in one place, with separate spaces for different accounts and activities, built-in Tor, WireGuard VPN, and proxy support, and full-text search of the pages you've visited that never leaves your device.
+
+<b>Spaces with Their Own Rules</b>
+
+- <b>Isolated tabs</b>: Each keeps its own cookies and logins. Unlike private tabs, they survive quitting and reopening WebLibre.
+- <b>Containers</b>: Group recurring activities, open assigned sites automatically, and can exclude pages from history and search. Cookie-isolated containers can also use Tor, a VPN, or a proxy, and clear their site data on exit.
+- <b>Profiles</b>: Separate the whole setup, from tabs, bookmarks, and history to logins, extensions, feeds, and settings. Each profile can be locked with a password or Android device authentication.
+- <b>On-device AI</b> (optional): Suggests containers and names for open tabs, and asks before changing anything.
+
+<b>A Searchable Local Library</b>
+
+WebLibre keeps a full-text index of the pages you visit, on your device. Type a word you remember from an article, recipe, or forum thread, and it finds the page even if that word never appeared in its title or address. Tabs, bookmarks, history, and saved feed articles appear in the same address bar search, and bang shortcuts such as !w send a search straight to a specific site.
+
+RSS/Atom feeds, Reader Mode, PDF/Markdown/full-page image export, and on-device translation are built in.
+
+<b>Websites as Apps</b>
+
+Install sites you use often on your home screen, where they open in their own window like an app. Choose whether each one shares logins with your browser or a container, or keeps its own, so the same service can be signed in to different accounts. Website notifications work through UnifiedPush (requires a separate delivery app).
+
+<b>Built-in Tor, VPN, and Proxies</b>
+
+Use Tor without a separate app, import a WireGuard VPN configuration, or connect through SOCKS, HTTP, Shadowsocks, and other supported proxy protocols. These connections apply only to WebLibre. Keep everyday browsing on your normal connection while private tabs, isolated tabs, or cookie-isolated containers use Tor, a VPN, or a proxy, or send all regular browsing through one.
+
+<b>An Interface You Can Shape</b>
+
+- Bottom controls on phones, side panels on tablets, foldables, and larger Android windows
+- Tree, list, and grid tab views with grouping, pinning, and filtering
+- Customizable menus, toolbar buttons, gestures, and keyboard shortcuts
+
+<b>Privacy Defaults and Extensions</b>
+
+Strict tracking protection, DNS over HTTPS, HTTPS-only protection, tracking-parameter removal, Global Privacy Control, and site isolation are enabled by default, with per-site controls for exceptions. Firefox-compatible extensions are supported, and Quick Start installs uBlock Origin automatically.
+
+WebLibre has no telemetry or crash reporting of its own, and Gecko's telemetry, studies, and experiments are switched off and locked so engine updates can't turn them back on. Optional services such as Firefox Sync, WebLibre Search, and encrypted settings sync connect only when you use them.
+
+Encrypted profile backups, settings export and import, and Firefox Sync let you keep your setup and move it between devices.
+
+WebLibre is under active development. Documentation: https://docs.weblibre.eu/

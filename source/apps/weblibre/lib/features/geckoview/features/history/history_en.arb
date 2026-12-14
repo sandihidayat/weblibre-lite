@@ -1,0 +1,354 @@
+{
+  "@@locale": "en",
+  "history_titleHistory": "History",
+  "@history_titleHistory": {
+    "description": "Title of the browsing history screen."
+  },
+  "history_titleDownloads": "Downloads",
+  "@history_titleDownloads": {
+    "description": "Title of the same screen when it shows downloaded files instead of browsing history."
+  },
+  "history_filterHintHistory": "Filter history…",
+  "@history_filterHintHistory": {
+    "description": "Placeholder of the search field on the history screen."
+  },
+  "history_filterHintDownloads": "Filter downloads…",
+  "@history_filterHintDownloads": {
+    "description": "Placeholder of the search field on the downloads screen."
+  },
+  "history_selectionCount": "{count, plural, =1{1 selected} other{{count} selected}}",
+  "@history_selectionCount": {
+    "description": "Title of the history or downloads screen while entries are selected. count is the number of selected entries.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "history_tooltipClearSearch": "Clear search",
+  "@history_tooltipClearSearch": {
+    "description": "Tooltip of the button that closes and empties the search field on the history or downloads screen."
+  },
+  "history_tooltipSearchHistory": "Search history",
+  "@history_tooltipSearchHistory": {
+    "description": "Tooltip of the button that opens the search field on the history screen."
+  },
+  "history_tooltipSearchDownloads": "Search downloads",
+  "@history_tooltipSearchDownloads": {
+    "description": "Tooltip of the button that opens the search field on the downloads screen."
+  },
+  "history_tooltipClearContainerHistory": "Clear history for \"{container}\"",
+  "@history_tooltipClearContainerHistory": {
+    "description": "Tooltip of the button that deletes the history of the container the list is filtered to. container is the container name. A container is a separate browsing identity with its own cookies and history.",
+    "placeholders": {
+      "container": {
+        "type": "String"
+      }
+    }
+  },
+  "history_filterDate": "Date",
+  "@history_filterDate": {
+    "description": "Label of the filter button that restricts history to a date range; replaced by the chosen range once set."
+  },
+  "history_filterContainer": "Container",
+  "@history_filterContainer": {
+    "description": "Label of the filter button that restricts history to one container, when no container is selected."
+  },
+  "history_allContainers": "All Containers",
+  "@history_allContainers": {
+    "description": "Choice in the container filter: show history from all containers."
+  },
+  "history_unnamedContainer": "Unnamed Container",
+  "@history_unnamedContainer": {
+    "description": "Fallback name for a container that has no name."
+  },
+  "history_containerFilterLabel": "Container: {container}",
+  "@history_containerFilterLabel": {
+    "description": "Label of the container filter button while a container is selected. container is its name.",
+    "placeholders": {
+      "container": {
+        "type": "String"
+      }
+    }
+  },
+  "history_resetFilter": "Reset Filter",
+  "@history_resetFilter": {
+    "description": "Menu item that clears all history filters."
+  },
+  "history_filterTypeFollowedLinks": "Followed Links",
+  "@history_filterTypeFollowedLinks": {
+    "description": "Checkbox in the history filter menu: show visits reached by clicking a link."
+  },
+  "history_filterTypeTypedAddresses": "Typed Addresses",
+  "@history_filterTypeTypedAddresses": {
+    "description": "Checkbox in the history filter menu: show visits reached by typing the address."
+  },
+  "history_filterTypeEmbeddedPageElements": "Embedded Page Elements",
+  "@history_filterTypeEmbeddedPageElements": {
+    "description": "Checkbox in the history filter menu: show loads of content embedded in a page (such as images or scripts), not pages the user opened."
+  },
+  "history_filterTypePermanentRedirects": "Permanent Redirects",
+  "@history_filterTypePermanentRedirects": {
+    "description": "Checkbox in the history filter menu: show visits that were permanent redirects (HTTP 301) to another address."
+  },
+  "history_filterTypeTemporaryRedirects": "Temporary Redirects",
+  "@history_filterTypeTemporaryRedirects": {
+    "description": "Checkbox in the history filter menu: show visits that were temporary redirects (HTTP 302) to another address."
+  },
+  "history_filterTypeDownloads": "Downloads",
+  "@history_filterTypeDownloads": {
+    "description": "Checkbox in the history filter menu: show visits that started a file download."
+  },
+  "history_filterTypeFrames": "Frames",
+  "@history_filterTypeFrames": {
+    "description": "Checkbox in the history filter menu: show pages loaded inside a frame of another page."
+  },
+  "history_filterTypePageReloads": "Page Reloads",
+  "@history_filterTypePageReloads": {
+    "description": "Checkbox in the history filter menu: show visits caused by reloading a page."
+  },
+  "history_filterTypeBookmarks": "Bookmarks",
+  "@history_filterTypeBookmarks": {
+    "description": "Checkbox in the history filter menu: show visits reached by opening a bookmark."
+  },
+  "history_visitTypeFollowedLink": "Followed link",
+  "@history_visitTypeFollowedLink": {
+    "description": "Label on a history entry: the page was reached by clicking a link."
+  },
+  "history_visitTypeTypedAddress": "Typed address",
+  "@history_visitTypeTypedAddress": {
+    "description": "Label on a history entry: the page was reached by typing its address."
+  },
+  "history_visitTypeEmbeddedPageElement": "Embedded page element",
+  "@history_visitTypeEmbeddedPageElement": {
+    "description": "Label on a history entry: content embedded in another page (such as an image or script), not a page the user opened."
+  },
+  "history_visitTypePermanentRedirect": "Permanent redirect",
+  "@history_visitTypePermanentRedirect": {
+    "description": "Label on a history entry: the address permanently redirected (HTTP 301) to another one."
+  },
+  "history_visitTypeTemporaryRedirect": "Temporary redirect",
+  "@history_visitTypeTemporaryRedirect": {
+    "description": "Label on a history entry: the address temporarily redirected (HTTP 302) to another one."
+  },
+  "history_visitTypeDownload": "Download",
+  "@history_visitTypeDownload": {
+    "description": "Label on a history entry: the visit started a file download."
+  },
+  "history_visitTypeFrame": "Frame",
+  "@history_visitTypeFrame": {
+    "description": "Label on a history entry: the page was loaded inside a frame of another page."
+  },
+  "history_visitTypePageReload": "Page reload",
+  "@history_visitTypePageReload": {
+    "description": "Label on a history entry: the visit was a reload of the page."
+  },
+  "history_visitTypeBookmark": "Bookmark",
+  "@history_visitTypeBookmark": {
+    "description": "Label on a history entry: the page was reached by opening a bookmark."
+  },
+  "history_clearContainerHistoryTitle": "Clear Container History",
+  "@history_clearContainerHistoryTitle": {
+    "description": "Title of the confirmation dialog before deleting all history of one container."
+  },
+  "history_clearContainerHistoryContent": "Are you sure you want to clear all history for \"{container}\"?",
+  "@history_clearContainerHistoryContent": {
+    "description": "Body of the confirmation dialog before deleting all history of one container. container is the container name.",
+    "placeholders": {
+      "container": {
+        "type": "String"
+      }
+    }
+  },
+  "history_downloadedFileNotFound": "Downloaded file not found",
+  "@history_downloadedFileNotFound": {
+    "description": "Error message when opening a download whose file no longer exists on the device."
+  },
+  "history_couldNotOpenDownloadedFile": "Could not open downloaded file",
+  "@history_couldNotOpenDownloadedFile": {
+    "description": "Error message when no app can open a downloaded file."
+  },
+  "history_loadHistoryFailedTitle": "Failed to load history",
+  "@history_loadHistoryFailedTitle": {
+    "description": "Error heading when browsing history could not be loaded."
+  },
+  "history_loadDownloadsFailedTitle": "Failed to load downloads",
+  "@history_loadDownloadsFailedTitle": {
+    "description": "Error heading when the list of downloads could not be loaded."
+  },
+  "history_deleteFileTitle": "Delete File",
+  "@history_deleteFileTitle": {
+    "description": "Title of the dialog asking whether to delete the downloaded file from the device when removing a download from the list."
+  },
+  "history_deleteFileConfirm": "Are you sure you want to delete {fileName}?",
+  "@history_deleteFileConfirm": {
+    "description": "Question in the delete-file dialog. fileName is the downloaded file's name, rendered in bold.",
+    "placeholders": {
+      "fileName": {
+        "type": "String"
+      }
+    }
+  },
+  "history_deleteFileWarning": "This will permanently delete the file from your device.",
+  "@history_deleteFileWarning": {
+    "description": "Small warning under the delete-file question: the file is removed from the device's storage, not only from the list."
+  },
+  "history_deleteFileRememberChoice": "Remember my choice for the remaining files",
+  "@history_deleteFileRememberChoice": {
+    "description": "Checkbox in the delete-file dialog when several downloads are removed at once: apply the same answer to the selected files that have not been asked about yet."
+  },
+  "history_deleteFileActionKeep": "Keep",
+  "@history_deleteFileActionKeep": {
+    "description": "Button in the delete-file dialog: remove the download from the list but keep the file on the device."
+  },
+  "history_filterDistinctUrls": "Distinct URLs",
+  "@history_filterDistinctUrls": {
+    "description": "Checkbox in the history filter menu: show each address only once, as its newest visit. Older visits are hidden, not deleted."
+  },
+  "history_visitCount": "{count, plural, =1{1 visit} other{{count} visits}}",
+  "@history_visitCount": {
+    "description": "Chip on a history row when Distinct URLs is on and the row stands for several visits of the same address. count is the number of visits, including the one shown.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "history_tooltipDeleteHistory": "Delete history",
+  "@history_tooltipDeleteHistory": {
+    "description": "Tooltip of the delete button in the history screen's app bar, which opens a menu of delete options."
+  },
+  "history_deleteMenuTimeRange": "Delete Time Range…",
+  "@history_deleteMenuTimeRange": {
+    "description": "Item in the history screen's delete menu: opens a dialog to delete every visit between two chosen dates and times."
+  },
+  "history_deleteMenuBrowsingData": "Delete Browsing Data…",
+  "@history_deleteMenuBrowsingData": {
+    "description": "Item in the history screen's delete menu: opens the sheet for deleting browsing data (history, cookies, cache, etc.)."
+  },
+  "history_deleteTimeRangeTitle": "Delete History for a Time Range",
+  "@history_deleteTimeRangeTitle": {
+    "description": "Title of the dialog where a start and end date and time are chosen and every history visit between them is deleted."
+  },
+  "history_deleteTimeRangeFrom": "From",
+  "@history_deleteTimeRangeFrom": {
+    "description": "Label of the row showing the start date and time of the range to delete. Tapping it opens a date picker, then a time picker."
+  },
+  "history_deleteTimeRangeTo": "To",
+  "@history_deleteTimeRangeTo": {
+    "description": "Label of the row showing the end date and time of the range to delete. The whole end minute is included."
+  },
+  "history_deleteTimeRangeLastHour": "Last hour",
+  "@history_deleteTimeRangeLastHour": {
+    "description": "Preset chip in the delete-time-range dialog: sets the range to the past 60 minutes."
+  },
+  "history_deleteTimeRangeToday": "Today",
+  "@history_deleteTimeRangeToday": {
+    "description": "Preset chip in the delete-time-range dialog: sets the range from midnight until now."
+  },
+  "history_deleteTimeRangeLastWeek": "Last 7 days",
+  "@history_deleteTimeRangeLastWeek": {
+    "description": "Preset chip in the delete-time-range dialog: sets the range to the past seven days."
+  },
+  "history_deleteTimeRangeExplanation": "Every visit in this range is deleted, in all containers. Finished and failed downloads from this range also leave the downloads list; the files stay on the device. Downloads still in progress are kept.",
+  "@history_deleteTimeRangeExplanation": {
+    "description": "Explanation in the delete-time-range dialog of what is removed. Visits from every container are deleted; entries of finished and failed downloads disappear from the list but downloaded files are kept; running or paused downloads stay listed."
+  },
+  "history_deleteTimeRangeInvalid": "The start must be before the end.",
+  "@history_deleteTimeRangeInvalid": {
+    "description": "Error under the chosen range in the delete-time-range dialog when the start is not earlier than the end. The Delete button is disabled."
+  },
+  "history_tooltipEntryActions": "More actions",
+  "@history_tooltipEntryActions": {
+    "description": "Tooltip and accessibility label of the ⋮ button on each history or downloads row; it opens that entry's menu (open in background, copy link, share link, delete)."
+  },
+  "history_actionOpenInBackground": "Open in background",
+  "@history_actionOpenInBackground": {
+    "description": "Menu item on a history row: opens the page in a new tab without leaving the history screen; a snackbar then offers to switch to it."
+  },
+  "history_actionCopyLink": "Copy link",
+  "@history_actionCopyLink": {
+    "description": "Menu item on a history or downloads row: copies the page address (for a download, the address it was downloaded from) to the clipboard."
+  },
+  "history_actionShareLink": "Share link",
+  "@history_actionShareLink": {
+    "description": "Menu item on a history or downloads row: opens the system share sheet with the page address (for a download, the address it was downloaded from)."
+  },
+  "history_dayToday": "Today",
+  "@history_dayToday": {
+    "description": "Heading over the history (and downloads) entries visited today, above a list grouped by calendar day."
+  },
+  "history_dayYesterday": "Yesterday",
+  "@history_dayYesterday": {
+    "description": "Heading over the history (and downloads) entries visited yesterday. Older days show their date instead."
+  },
+  "history_recentlyClosedTitle": "Recently closed tabs",
+  "@history_recentlyClosedTitle": {
+    "description": "Title of the screen listing recently closed tabs, and of the row at the top of the history screen that opens it."
+  },
+  "history_recentlyClosedCount": "{count, plural, =1{1 tab} other{{count} tabs}}",
+  "@history_recentlyClosedCount": {
+    "description": "Subtitle of the 'Recently closed tabs' row at the top of the history screen: how many closed tabs it holds (at most 10).",
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "history_recentlyClosedEmpty": "No recently closed tabs",
+  "@history_recentlyClosedEmpty": {
+    "description": "Shown on the recently closed tabs screen when the list is empty."
+  },
+  "history_recentlyClosedExplanation": "The last 10 tabs you closed, to reopen with their back history. Private and isolated tabs and tabs of containers excluded from history are not kept. Deleting your history clears this list.",
+  "@history_recentlyClosedExplanation": {
+    "description": "Explanation under the list (or the empty state) on the recently closed tabs screen."
+  },
+  "history_recentlyClosedClearAll": "Clear recently closed tabs",
+  "@history_recentlyClosedClearAll": {
+    "description": "Tooltip of the delete button on the recently closed tabs screen, which empties the list."
+  },
+  "history_recentlyClosedClearConfirm": "Clear the recently closed tabs?",
+  "@history_recentlyClosedClearConfirm": {
+    "description": "Title of the confirmation dialog before emptying the recently closed tabs list. The tabs can no longer be reopened afterwards."
+  },
+  "history_recentlyClosedContainerDeleted": "Container deleted, reopens without it",
+  "@history_recentlyClosedContainerDeleted": {
+    "description": "Under a recently closed tab whose container has been deleted since: reopening it opens the page outside any container, without its back history."
+  },
+  "history_recentlyClosedLoadFailed": "Could not load the recently closed tabs",
+  "@history_recentlyClosedLoadFailed": {
+    "description": "Error title on the recently closed tabs screen when the list could not be read."
+  },
+  "history_downloadStatusStarting": "Starting",
+  "@history_downloadStatusStarting": {
+    "description": "Status chip on a download in the downloads list that has been accepted but has not started receiving data yet."
+  },
+  "history_downloadStatusDownloading": "Downloading",
+  "@history_downloadStatusDownloading": {
+    "description": "Status chip on a download in the downloads list that is receiving data, shown with a progress bar."
+  },
+  "history_downloadStatusPaused": "Paused",
+  "@history_downloadStatusPaused": {
+    "description": "Status chip on a paused download in the downloads list."
+  },
+  "history_downloadStatusFailed": "Failed",
+  "@history_downloadStatusFailed": {
+    "description": "Status chip on a download in the downloads list that stopped with an error. It can be retried from the row's menu."
+  },
+  "history_downloadProgress": "{downloaded} of {total}",
+  "@history_downloadProgress": {
+    "description": "How much of an unfinished download has arrived, e.g. '12.4 MB of 40.0 MB'. Both values are formatted sizes.",
+    "placeholders": {
+      "downloaded": { "type": "String" },
+      "total": { "type": "String" }
+    }
+  },
+  "history_downloadActionPause": "Pause",
+  "@history_downloadActionPause": {
+    "description": "Menu item on a running download in the downloads list: pauses it."
+  },
+  "history_downloadActionResume": "Resume",
+  "@history_downloadActionResume": {
+    "description": "Menu item on a paused download in the downloads list: continues it."
+  },
+  "history_downloadActionCancel": "Cancel download",
+  "@history_downloadActionCancel": {
+    "description": "Menu item on a running or paused download in the downloads list: stops it for good."
+  }
+}

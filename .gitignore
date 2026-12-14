@@ -1,0 +1,11 @@
+# Android, Flutter, Dart, and build outputs
+**/build/
+**/.dart_tool/
+**/.gradle/
+**/local.properties
+**/captures/
+
+# Signing material and local secrets
+*.jks
+*.keystore
+.env

@@ -1,0 +1,157 @@
+# Changelog
+# v0.1.0 (2026-12-14): first version. arm64-only WebLibre Lite APK from
+#                      upstream v0.50.0-alpha-7, no self-updater (fdroid flavor).
+name: Build WebLibre Lite
+
+on:
+  workflow_dispatch:
+    inputs:
+      extract_libs:
+        description: Extract native libraries (upstream behavior, use if the default build crashes)
+        type: boolean
+        default: false
+      diagnostic:
+        description: Debuggable build for measuring app data over adb
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: weblibre-lite-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - name: Check signing secrets
+        env:
+          KEY_JKS: ${{ secrets.KEY_JKS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+        run: |
+          set -euo pipefail
+          test -n "$KEY_JKS" || { echo "Missing repository secret: KEY_JKS" >&2; exit 1; }
+          test -n "$KEY_PASSWORD" || { echo "Missing repository secret: KEY_PASSWORD" >&2; exit 1; }
+          test -n "$KEY_ALIAS" || { echo "Missing repository secret: KEY_ALIAS" >&2; exit 1; }
+
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup
+
+      - uses: actions/checkout@v7.0.1
+        with:
+          path: lite
+          persist-credentials: false
+
+      - uses: actions/checkout@v7.0.1
+        with:
+          repository: FaFre/WebLibre
+          ref: v0.50.0-alpha-7
+          path: upstream
+          persist-credentials: false
+
+      - name: Check upstream commit and patch
+        env:
+          EXTRACT_LIBS: ${{ inputs.extract_libs }}
+          DIAGNOSTIC: ${{ inputs.diagnostic }}
+        run: |
+          set -euo pipefail
+          test "$(git -C upstream rev-parse HEAD)" = "4305faa7c36b684b5e0cc0ee49412a542ca233b0"
+          flags=()
+          if [[ "$EXTRACT_LIBS" == "true" ]]; then flags+=(--extract-libs); fi
+          if [[ "$DIAGNOSTIC" == "true" ]]; then flags+=(--diagnostic); fi
+          python3 lite/patch.py upstream "${flags[@]}"
+
+      - uses: actions/setup-java@v6.2.0
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: actions/setup-go@v7.0.0
+        with:
+          go-version: '1.27.4'
+          cache: false
+
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: '26.13.1'
+          package-manager-cache: false
+
+      - name: Install Android NDK
+        working-directory: upstream
+        run: |
+          set -euo pipefail
+          version="$(sed -n 's/^weblibre\.ndkVersion[[:space:]]*=[[:space:]]*//p' apps/weblibre/android/gradle.properties)"
+          set +e
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;$version"
+          status=${PIPESTATUS[1]}
+          set -e
+          test "$status" -eq 0
+          {
+            echo "ANDROID_NDK_VERSION=$version"
+            echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/$version"
+            echo "ANDROID_NDK_ROOT=$ANDROID_HOME/ndk/$version"
+            echo "NDK_HOME=$ANDROID_HOME/ndk/$version"
+          } >> "$GITHUB_ENV"
+
+      - uses: subosito/flutter-action@v2.23.0
+        with:
+          channel: stable
+          flutter-version: 3.47.8
+          cache: false
+
+      - name: Prepare workspace
+        working-directory: upstream
+        run: |
+          set -euo pipefail
+          dart pub global activate melos 7.8.1
+          melos bootstrap
+          melos run update-assets --no-select
+          melos run build-components --no-select
+
+      - name: Build native runtime (arm64)
+        working-directory: upstream
+        env:
+          SING_BOX_SOURCE: ${{ runner.temp }}/sing-box
+          IPTPROXY_SOURCE: ${{ runner.temp }}/IPtProxy
+          TARGET: android/arm64
+        run: |
+          set -euo pipefail
+          source native/go_mobile_runtime/pins.env
+          git clone https://github.com/SagerNet/sing-box.git "$SING_BOX_SOURCE"
+          git -C "$SING_BOX_SOURCE" checkout "$SING_BOX_TAG"
+          git clone https://github.com/tladesignz/IPtProxy.git "$IPTPROXY_SOURCE"
+          git -C "$IPTPROXY_SOURCE" checkout "$IPTPROXY_TAG"
+          git -C "$IPTPROXY_SOURCE" submodule update --init dnstt
+          melos run build-go-runtime --no-select
+
+      - name: Build APK
+        working-directory: upstream/apps/weblibre
+        env:
+          KEY_JKS: ${{ secrets.KEY_JKS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+        run: |
+          set -euo pipefail
+          export KEY_PATH="$RUNNER_TEMP/release.jks"
+          trap 'rm -f "$KEY_PATH"' EXIT
+          printf '%s' "$KEY_JKS" | base64 -di > "$KEY_PATH"
+          flutter build apk --release --flavor fdroidStable \
+            --target-platform android-arm64 --split-per-abi --no-tree-shake-icons
+
+      - name: Report APK contents
+        run: |
+          set -euo pipefail
+          apk="$(ls upstream/apps/weblibre/build/app/outputs/apk/fdroidStable/release/*arm64*.apk)"
+          ls -l "$apk"
+          unzip -v "$apk" | sort -k1,1nr | sed -n 1,30p
+
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: weblibre-lite-arm64
+          path: upstream/apps/weblibre/build/app/outputs/apk/fdroidStable/release/*arm64*.apk
+          if-no-files-found: error
+          retention-days: 7

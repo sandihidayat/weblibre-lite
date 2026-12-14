@@ -1,0 +1,249 @@
+{
+  "@@locale": "en",
+  "webPush_screenTitle": "Notifications",
+  "@webPush_screenTitle": {
+    "description": "Title of the settings screen for website push notifications. \"Web Push\" is the name of the web standard that lets websites send notifications."
+  },
+  "webPush_screenSubtitle": "Receive website notifications through a separate app",
+  "@webPush_screenSubtitle": {
+    "description": "Subtitle of the website notification settings screen. Notifications arrive through a separate compatible app."
+  },
+  "webPush_distributorTileTitle": "Notification Delivery App",
+  "@webPush_distributorTileTitle": {
+    "description": "Title of the row for the app that delivers website notifications to WebLibre (a UnifiedPush distributor such as ntfy)."
+  },
+  "webPush_distributorTileKeywords": "notifications, push, unifiedpush, distributor, ntfy",
+  "@webPush_distributorTileKeywords": {
+    "description": "Comma-separated search terms for this setting. Not displayed; include synonyms users might type."
+  },
+  "webPush_checking": "Checking…",
+  "@webPush_checking": {
+    "description": "Status text while the app checks the push distributor or the notification permission."
+  },
+  "webPush_couldNotReadStatus": "Could not read push status: {error}",
+  "@webPush_couldNotReadStatus": {
+    "description": "Error line under the distributor setting when its state could not be read. error is technical error text, usually English.",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "webPush_updatingDistributor": "Updating…",
+  "@webPush_updatingDistributor": {
+    "description": "Status text under the distributor setting while a new distributor is being set or removed."
+  },
+  "webPush_registrationRecovering": "Recovering from a registration error…",
+  "@webPush_registrationRecovering": {
+    "description": "Status text under the distributor setting while the app retries after a failed registration with the distributor."
+  },
+  "webPush_lastRegistrationError": "Last registration error: {error}",
+  "@webPush_lastRegistrationError": {
+    "description": "Error line under the distributor setting. error is the technical error from the last failed registration, usually English.",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "webPush_disablingWebPush": "Disabling…",
+  "@webPush_disablingWebPush": {
+    "description": "Label of the disable button while web push is being turned off."
+  },
+  "webPush_disableWebPush": "Turn off website notifications",
+  "@webPush_disableWebPush": {
+    "description": "Button that turns web push off by removing the chosen distributor."
+  },
+  "webPush_statusNoneAvailable": "No compatible notification app installed",
+  "@webPush_statusNoneAvailable": {
+    "description": "Short status of the push distributor: no distributor app is installed on the device. Shown after the distributor's name or alone."
+  },
+  "webPush_statusNotSelected": "Not configured",
+  "@webPush_statusNotSelected": {
+    "description": "Short status of the push distributor: distributor apps are installed but none is chosen."
+  },
+  "webPush_statusPending": "Connecting…",
+  "@webPush_statusPending": {
+    "description": "Short status of the push distributor: registration with the distributor is in progress."
+  },
+  "webPush_statusReady": "Active",
+  "@webPush_statusReady": {
+    "description": "Short status of the push distributor: working and delivering notifications. Shown after the distributor's name, e.g. \"ntfy — Active\"."
+  },
+  "webPush_statusUnavailable": "Notification app unavailable",
+  "@webPush_statusUnavailable": {
+    "description": "Short status of the push distributor: the chosen distributor app can no longer be reached."
+  },
+  "webPush_statusDescNoneAvailable": "To receive website notifications, install ntfy or another app that supports UnifiedPush.",
+  "@webPush_statusDescNoneAvailable": {
+    "description": "Explanation under the distributor setting when no distributor app is installed. ntfy is an app name."
+  },
+  "webPush_statusDescNotSelected": "Choose a notification app below to turn on website notifications.",
+  "@webPush_statusDescNotSelected": {
+    "description": "Explanation under the distributor setting when distributor apps are installed but none is chosen."
+  },
+  "webPush_statusDescPending": "Waiting for the notification app to finish setting up.",
+  "@webPush_statusDescPending": {
+    "description": "Explanation under the distributor setting while waiting for the distributor app to confirm registration."
+  },
+  "webPush_statusDescReady": "Website notifications are delivered through this app.",
+  "@webPush_statusDescReady": {
+    "description": "Explanation under the distributor setting when push notifications are working."
+  },
+  "webPush_statusDescUnavailable": "The chosen notification app is no longer installed. Website notifications will not arrive until you choose another one.",
+  "@webPush_statusDescUnavailable": {
+    "description": "Explanation under the distributor setting when the previously chosen distributor app was uninstalled."
+  },
+  "webPush_noDistributorInstalled": "No compatible notification app is installed. Install ntfy or another app that supports UnifiedPush, then try again.",
+  "@webPush_noDistributorInstalled": {
+    "description": "Error message when the user tries to choose a distributor but no UnifiedPush distributor app is installed. ntfy is an app name."
+  },
+  "webPush_chooseDistributorTitle": "Choose notification delivery app",
+  "@webPush_chooseDistributorTitle": {
+    "description": "Title of the dialog listing installed UnifiedPush distributor apps to choose from."
+  },
+  "webPush_distributorConfigured": "Notification app set up.",
+  "@webPush_distributorConfigured": {
+    "description": "Confirmation after a push distributor was chosen successfully."
+  },
+  "webPush_couldNotConfigureDistributor": "Could not set up the notification app: {error}",
+  "@webPush_couldNotConfigureDistributor": {
+    "description": "Error message when setting the chosen push distributor failed. error is technical error text, usually English.",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "webPush_webPushDisabled": "Website notifications turned off.",
+  "@webPush_webPushDisabled": {
+    "description": "Confirmation after web push was turned off."
+  },
+  "webPush_couldNotDisableWebPush": "Could not turn off website notifications: {error}",
+  "@webPush_couldNotDisableWebPush": {
+    "description": "Error message when turning web push off failed. error is technical error text, usually English.",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "webPush_notificationPermissionTitle": "Notification Permission",
+  "@webPush_notificationPermissionTitle": {
+    "description": "Title of the setting showing whether WebLibre has the Android permission to show notifications."
+  },
+  "webPush_notificationPermissionKeywords": "notifications, permission",
+  "@webPush_notificationPermissionKeywords": {
+    "description": "Comma-separated search terms for this setting. Not displayed; include synonyms users might type."
+  },
+  "webPush_notificationPermissionCouldNotRead": "Could not read permission state: {error}",
+  "@webPush_notificationPermissionCouldNotRead": {
+    "description": "Error line under the notification permission setting. error is technical error text, usually English.",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "webPush_notificationPermissionGranted": "Granted",
+  "@webPush_notificationPermissionGranted": {
+    "description": "Status under the notification permission setting: the permission is granted."
+  },
+  "webPush_notificationPermissionDenied": "Denied. Push messages still arrive, but no notifications can be shown.",
+  "@webPush_notificationPermissionDenied": {
+    "description": "Status under the notification permission setting when the permission is denied: push messages still arrive but cannot be shown to the user."
+  },
+  "webPush_grantAction": "Grant",
+  "@webPush_grantAction": {
+    "description": "Button next to the denied notification permission that asks Android for the permission or opens the app's system settings."
+  },
+  "webPush_couldNotUpdatePermission": "Could not update notification permission: {error}",
+  "@webPush_couldNotUpdatePermission": {
+    "description": "Error message when requesting the notification permission failed. error is technical error text, usually English.",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "webPush_loadingSubscriptions": "Loading subscriptions…",
+  "@webPush_loadingSubscriptions": {
+    "description": "Placeholder while the list of websites subscribed to push notifications loads."
+  },
+  "webPush_couldNotReadSubscriptions": "Could not read subscriptions",
+  "@webPush_couldNotReadSubscriptions": {
+    "description": "Error heading when the list of push subscriptions could not be read; technical details follow below."
+  },
+  "webPush_noSiteSubscriptions": "No site subscriptions",
+  "@webPush_noSiteSubscriptions": {
+    "description": "Shown in place of the subscription list when no website is subscribed to push notifications."
+  },
+  "webPush_noSiteSubscriptionsDescription": "Websites you allow to send notifications will appear here.",
+  "@webPush_noSiteSubscriptionsDescription": {
+    "description": "Explanation under \"No site subscriptions\"."
+  },
+  "webPush_subscriptionActive": "Active",
+  "@webPush_subscriptionActive": {
+    "description": "Status under a website in the push subscription list: notifications from it are delivered."
+  },
+  "webPush_subscriptionDelayedDelivery": "Subscribed; notifications can arrive once the notification app is ready",
+  "@webPush_subscriptionDelayedDelivery": {
+    "description": "Status under a website in the push subscription list: the delivery address (\"endpoint\") is set up, but notifications are held back until the distributor app works again."
+  },
+  "webPush_subscriptionWaitingForEndpoint": "Waiting for the notification app to finish the subscription",
+  "@webPush_subscriptionWaitingForEndpoint": {
+    "description": "Status under a website in the push subscription list: the distributor app has not yet provided the delivery address (\"endpoint\") for it."
+  },
+  "webPush_revokeSubscriptionHint": "To stop a site from sending notifications, revoke its notification permission in the site settings.",
+  "@webPush_revokeSubscriptionHint": {
+    "description": "Hint under the push subscription list explaining how to stop a website's notifications: via that site's permissions."
+  },
+  "webPush_deliverySectionTitle": "Delivery",
+  "@webPush_deliverySectionTitle": {
+    "description": "Section heading on the web push settings screen for how notifications are delivered (distributor app and notification permission)."
+  },
+  "webPush_indexDistributorSubtitle": "The app that delivers website notifications, such as ntfy (UnifiedPush)",
+  "@webPush_indexDistributorSubtitle": {
+    "description": "Short explanation of the UnifiedPush distributor setting, shown as a settings search result."
+  },
+  "webPush_indexNotificationPermissionSubtitle": "Required to display website notifications",
+  "@webPush_indexNotificationPermissionSubtitle": {
+    "description": "Short explanation of the notification permission setting, shown as a settings search result."
+  },
+  "webPush_subscriptionsSectionTitle": "Subscriptions",
+  "@webPush_subscriptionsSectionTitle": {
+    "description": "Section heading on the web push settings screen for the list of websites that receive push notifications."
+  },
+  "webPush_indexSiteSubscriptionsTitle": "Site Subscriptions",
+  "@webPush_indexSiteSubscriptionsTitle": {
+    "description": "Title of the list of websites subscribed to push notifications."
+  },
+  "webPush_indexSiteSubscriptionsKeywords": "sites, subscriptions",
+  "@webPush_indexSiteSubscriptionsKeywords": {
+    "description": "Comma-separated search terms for this setting. Not displayed; include synonyms users might type."
+  },
+  "webPush_indexSiteSubscriptionsSubtitle": "Websites allowed to send you notifications",
+  "@webPush_indexSiteSubscriptionsSubtitle": {
+    "description": "Short explanation of the site subscriptions list, shown as a settings search result."
+  },
+  "webPush_notificationSiteDataBeingDeleted": "This site's data is being deleted, so its notification was removed",
+  "@webPush_notificationSiteDataBeingDeleted": {
+    "description": "Short message at the bottom of the screen after the user tapped a website's notification: the cookies and site data of the storage the website ran in are waiting to be deleted (a deleted container's data, which WebLibre keeps retrying, or a group of isolated tabs that were all closed while their container was frozen, deleted when the container resumes), so the website can no longer be woken, and the notification was removed."
+  },
+  "webPush_notificationContainerFrozen": "This site's container is frozen, so its notification did not open. Tap it again to resume the container.",
+  "@webPush_notificationContainerFrozen": {
+    "description": "Short message at the bottom of the screen after the user tapped a website's notification and nothing opened: the container the website ran in is frozen, and WebLibre could not ask whether to resume it (no screen was up yet, or the container was frozen a moment before). The notification is still showing; tapping it again asks whether to resume the container."
+  },
+  "webPush_notificationRoutingNotReady": "This site's connection is not ready yet, so its notification did not open. Tap it again in a moment.",
+  "@webPush_notificationRoutingNotReady": {
+    "description": "Short message at the bottom of the screen after the user tapped a website's notification and nothing opened: the proxy connection of the container (or of the browser) the website runs in is not ready, and WebLibre does not wake the website without it. The notification is still showing and can be tapped again."
+  },
+  "webPush_notificationGroupWithoutRoute": "This site's isolated tabs are all closed, so its notification would not use its container's connection and did not open.",
+  "@webPush_notificationGroupWithoutRoute": {
+    "description": "Short message at the bottom of the screen after the user tapped a website's notification and nothing opened. The website ran in a group of isolated tabs inside a container, and every tab of that group is closed (a web app window still uses it). Without a tab, the group no longer takes the proxy connection its container sets, so WebLibre does not wake the website. The notification is still showing."
+  },
+  "webPush_notificationContainerDeleted": "This site's container was deleted, so its notification was removed",
+  "@webPush_notificationContainerDeleted": {
+    "description": "Short message at the bottom of the screen after the user tapped a website's notification: the website ran in a container that was deleted while its site data was kept. Without the container there is no proxy connection for it, so WebLibre does not wake the website, and the notification was removed."
+  }
+}
