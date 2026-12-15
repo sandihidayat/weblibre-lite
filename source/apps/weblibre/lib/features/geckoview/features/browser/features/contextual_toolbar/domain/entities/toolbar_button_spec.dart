@@ -1,3 +1,6 @@
+// WebLibre Lite changelog
+// v0.4.0 (stage 2): bookmark and extension buttons dropped from toolbarButtonSpecs; back falls back to history.
+
 /*
  * Copyright (c) 2024-2026 Fabian Freund.
  *
@@ -37,7 +40,7 @@ class ToolbarButtonSpec {
 const backToolbarButtonSpec = ToolbarButtonSpec(
   id: ToolbarButtonId.back,
   defaultVisible: true,
-  defaultFallback: ToolbarButtonId.bookmarks,
+  defaultFallback: ToolbarButtonId.history,
 );
 
 const forwardToolbarButtonSpec = ToolbarButtonSpec(
@@ -231,8 +234,6 @@ const toolbarButtonSpecs = [
   forwardToolbarButtonSpec,
   homeToolbarButtonSpec,
   historyToolbarButtonSpec,
-  bookmarksToolbarButtonSpec,
-  bookmarkToggleToolbarButtonSpec,
   shareToolbarButtonSpec,
   addTabToolbarButtonSpec,
   tabsCountToolbarButtonSpec,
@@ -256,7 +257,6 @@ const toolbarButtonSpecs = [
   scrollTopToolbarButtonSpec,
   scrollBottomToolbarButtonSpec,
   fontToolbarButtonSpec,
-  extensionShortcutToolbarButtonSpec,
   toggleGesturesToolbarButtonSpec,
   hideTabBarToolbarButtonSpec,
   clearBrowsingDataToolbarButtonSpec,

@@ -1,3 +1,6 @@
+// WebLibre Lite changelog
+// v0.4.0 (stage 2): hides bookmark rows and the extensions section in the arrangement UI.
+
 /*
  * Copyright (c) 2024-2026 Fabian Freund.
  *
@@ -59,15 +62,19 @@ class MenuLayoutSlivers extends ConsumerWidget {
     // stay in the saved arrangement, among the same neighbours.
     final shownFeatures = ref.watch(displayedShownFeaturesProvider);
     final connectionShown = ref.watch(menuConnectionSectionShownProvider(null));
-    bool itemShown(MenuItemEntry entry) => switch (entry.type.feature) {
-      final feature? => shownFeatures.contains(feature),
-      null => true,
-    };
+    bool itemShown(MenuItemEntry entry) =>
+        !liteRemovedMenuItems.contains(entry.type) &&
+        switch (entry.type.feature) {
+          final feature? => shownFeatures.contains(feature),
+          null => true,
+        };
     List<MenuItemEntry> shownItems(List<MenuItemEntry> items) =>
         items.where(itemShown).toList();
     final shownSections = [
       for (final entry in sections)
-        if (entry.type != MenuSectionType.connection || connectionShown) entry,
+        if (!liteRemovedMenuSections.contains(entry.type) &&
+            (entry.type != MenuSectionType.connection || connectionShown))
+          entry,
     ];
 
     final (:section, :item) = resolveMenuLayoutFocus(

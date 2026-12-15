@@ -1,3 +1,6 @@
+// WebLibre Lite changelog
+// v0.4.0 (stage 2): extensions category removed from settings.
+
 /*
  * Copyright (c) 2024-2026 Fabian Freund.
  *
@@ -314,14 +317,6 @@ _CategoryGroups _buildCategories(
   ];
 
   final services = [
-    _SettingsCategoryDefinition(
-      title: l10n.settings_categoryExtensionsTitle,
-      subtitle: l10n.settings_categoryExtensionsSubtitle,
-      icon: MdiIcons.puzzleOutline,
-      keywords: settingsKeywords(l10n.settings_categoryExtensionsKeywords),
-      sections: extensionsSettingsSections(context),
-      onTap: (context) => ExtensionsSettingsRoute().push(context),
-    ),
     _SettingsCategoryDefinition(
       title: l10n.settings_categoryAccountTitle,
       subtitle: l10n.settings_categoryAccountSubtitle,

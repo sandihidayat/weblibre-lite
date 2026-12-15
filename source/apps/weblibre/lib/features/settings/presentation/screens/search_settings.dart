@@ -1,3 +1,6 @@
+// WebLibre Lite changelog
+// v0.4.0 (stage 2): default engine picker, custom engines and bang shortcuts hidden (Google only).
+
 /*
  * Copyright (c) 2024-2026 Fabian Freund.
  *
@@ -44,40 +47,12 @@ List<SettingsSectionDefinition> searchSettingsSections(BuildContext context) {
       keywords: settingsKeywords(l10n.settings_searchSectionProvidersKeywords),
       entries: [
         SettingsEntryDefinition(
-          title: l10n.settings_defaultSearchProviderTitle,
-          subtitle: l10n.settings_indexDefaultSearchProviderSubtitle,
-          keywords: settingsKeywords(
-            l10n.settings_defaultSearchProviderKeywords,
-          ),
-          child: const _DefaultSearchProviderSection(),
-        ),
-        SettingsEntryDefinition(
           title: l10n.settings_defaultAutocompleteProviderTitle,
           subtitle: l10n.settings_indexDefaultAutocompleteProviderSubtitle,
           keywords: settingsKeywords(
             l10n.settings_defaultAutocompleteProviderKeywords,
           ),
           child: const _AutocompleteProviderSection(),
-        ),
-        SettingsEntryDefinition(
-          title: l10n.settings_customSearchEnginesTitle,
-          subtitle: l10n.settings_customSearchEnginesSubtitle,
-          keywords: settingsKeywords(l10n.settings_customSearchEnginesKeywords),
-          child: const _CustomSearchEnginesTile(),
-        ),
-      ],
-    ),
-    SettingsSectionDefinition(
-      title: l10n.settings_searchSectionBangShortcutsTitle,
-      keywords: settingsKeywords(
-        l10n.settings_searchSectionBangShortcutsKeywords,
-      ),
-      entries: [
-        SettingsEntryDefinition(
-          title: l10n.settings_bangSettingsTitle,
-          subtitle: l10n.settings_bangSettingsListSubtitle,
-          keywords: settingsKeywords(l10n.settings_bangSettingsKeywords),
-          child: const _BangsTile(),
         ),
       ],
     ),

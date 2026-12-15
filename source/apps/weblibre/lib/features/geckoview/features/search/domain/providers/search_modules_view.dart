@@ -1,3 +1,6 @@
+// WebLibre Lite changelog
+// v0.4.0 (stage 2): search engine chips, frequent bangs and bookmark results are no longer offered.
+
 /*
  * Copyright (c) 2024-2026 Fabian Freund.
  *
@@ -143,7 +146,6 @@ enum ModuleSurface {
     key: 'EmptyStateModuleOrder',
     defaultModules: [
       (type: SearchModuleType.recentSearches, visible: true),
-      (type: SearchModuleType.frequentBangs, visible: true),
       (type: SearchModuleType.topSites, visible: true),
       // Off: before anything is typed it can only list every action, which
       // is noise on the new-tab page. It comes up on its own once there is a
@@ -164,11 +166,9 @@ enum ModuleSurface {
   search(
     key: 'SearchModuleOrder',
     defaultModules: [
-      (type: SearchModuleType.searchProviders, visible: true),
       (type: SearchModuleType.searchSuggestions, visible: true),
       (type: SearchModuleType.tabs, visible: true),
       (type: SearchModuleType.actions, visible: true),
-      (type: SearchModuleType.bookmarks, visible: true),
       (type: SearchModuleType.articles, visible: true),
       (type: SearchModuleType.combinedHistory, visible: true),
       (type: SearchModuleType.popularSites, visible: true),

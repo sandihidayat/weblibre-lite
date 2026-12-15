@@ -1,3 +1,6 @@
+// WebLibre Lite changelog
+// v0.4.0 (stage 2): calm new-tab layout no longer lists frequentBangs.
+
 /*
  * Copyright (c) 2024-2026 Fabian Freund.
  *
@@ -444,7 +447,6 @@ List<({SearchModuleType type, bool visible})>? presetNewTabLayout(
 const calmNewTabLayout = <({SearchModuleType type, bool visible})>[
   (type: SearchModuleType.topSites, visible: true),
   (type: SearchModuleType.recentSearches, visible: true),
-  (type: SearchModuleType.frequentBangs, visible: true),
   (type: SearchModuleType.recentTabs, visible: true),
   (type: SearchModuleType.recentHistory, visible: true),
   (type: SearchModuleType.recentArticles, visible: true),

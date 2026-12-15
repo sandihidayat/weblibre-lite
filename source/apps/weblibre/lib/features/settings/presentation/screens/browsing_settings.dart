@@ -1,3 +1,6 @@
+// WebLibre Lite changelog
+// v0.4.0 (stage 2): bookmark settings section removed.
+
 /*
  * Copyright (c) 2024-2026 Fabian Freund.
  *
@@ -248,19 +251,6 @@ List<SettingsSectionDefinition> browsingSettingsSections(BuildContext context) {
           opensScreen: true,
           hiddenSettings: const [HiddenSetting.unshortener],
           child: const _UnshortenerSettingsTile(),
-        ),
-      ],
-    ),
-    SettingsSectionDefinition(
-      title: l10n.settings_bookmarksSectionTitle,
-      entries: [
-        SettingsEntryDefinition(
-          title: l10n.settings_bookmarkOpenBehaviorTitle,
-          subtitle: l10n.settings_bookmarkOpenBehaviorSubtitle,
-          keywords: settingsKeywords(
-            l10n.settings_bookmarkOpenBehaviorKeywords,
-          ),
-          child: const _BookmarkOpenBehaviorSection(),
         ),
       ],
     ),

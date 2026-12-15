@@ -1,3 +1,6 @@
+// WebLibre Lite changelog
+// v0.4.0 (stage 2): "Add bookmark" off by default.
+
 /*
  * Copyright (c) 2024-2026 Fabian Freund.
  *
@@ -103,7 +106,7 @@ class TabMenu extends HookConsumerWidget {
     this.enableReaderMode = true,
     this.enableDesktopMode = true,
     this.enableFetchFeeds = true,
-    this.enableAddBookmark = true,
+    this.enableAddBookmark = false,
     this.enableAddToHomeScreen = true,
     this.enableCloneTab = true,
     this.enableContainer = true,

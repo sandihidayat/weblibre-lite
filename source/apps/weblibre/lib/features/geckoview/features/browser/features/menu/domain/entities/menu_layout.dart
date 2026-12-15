@@ -1,3 +1,6 @@
+// WebLibre Lite changelog
+// v0.4.0 (stage 2): bookmark and search-engine (bangs) rows and the extensions section are never shown (liteRemovedMenuItems, liteRemovedMenuSections).
+
 /*
  * Copyright (c) 2024-2026 Fabian Freund.
  *
@@ -27,6 +30,17 @@ import 'package:weblibre/domain/feature_policy/feature_policy.dart';
 import 'package:weblibre/utils/ordered_layout.dart';
 
 part 'menu_layout.g.dart';
+
+/// WebLibre Lite: rows and sections that are never drawn nor offered in the
+/// arrangement UI. They stay valid enum values so saved layouts still parse.
+const Set<MenuItemType> liteRemovedMenuItems = {
+  MenuItemType.addBookmark,
+  MenuItemType.bookmarks,
+  MenuItemType.bangs,
+};
+const Set<MenuSectionType> liteRemovedMenuSections = {
+  MenuSectionType.extensions,
+};
 
 /// One card (or bar) of the browser menu sheet.
 ///

@@ -1,3 +1,6 @@
+// WebLibre Lite changelog
+// v0.4.0 (stage 2): hides bookmark rows and the extensions section.
+
 /*
  * Copyright (c) 2024-2026 Fabian Freund.
  *
@@ -197,12 +200,15 @@ class _MenuSections extends ConsumerWidget {
       menuConnectionSectionShownProvider(selectedTabId),
     );
 
-    bool itemShown(MenuItemType type) => switch (type.feature) {
-      final feature? => shownFeatures.contains(feature),
-      null => true,
-    };
+    bool itemShown(MenuItemType type) =>
+        !liteRemovedMenuItems.contains(type) &&
+        switch (type.feature) {
+          final feature? => shownFeatures.contains(feature),
+          null => true,
+        };
     bool sectionShown(MenuSectionType type) =>
-        type != MenuSectionType.connection || connectionShown;
+        !liteRemovedMenuSections.contains(type) &&
+        (type != MenuSectionType.connection || connectionShown);
 
     final builders = _buildSectionBuilders(selectedTabId, itemShown: itemShown);
     final drawn = [

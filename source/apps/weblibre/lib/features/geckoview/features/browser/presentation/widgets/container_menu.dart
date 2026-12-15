@@ -1,3 +1,6 @@
+// WebLibre Lite changelog
+// v0.4.0 (stage 2): "Bookmark all" off by default.
+
 /*
  * Copyright (c) 2024-2026 Fabian Freund.
  *
@@ -128,7 +131,7 @@ class ContainerMenu extends HookConsumerWidget {
     this.enablePin = false,
     this.enableCloseTabs = true,
     this.enableCloseFilteredTabs = false,
-    this.enableBookmarkAll = true,
+    this.enableBookmarkAll = false,
     this.enableFreeze = true,
     this.enableAssignedSites = false,
     this.enableClearData = true,

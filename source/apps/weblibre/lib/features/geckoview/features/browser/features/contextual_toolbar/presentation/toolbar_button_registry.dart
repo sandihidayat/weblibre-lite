@@ -1,3 +1,6 @@
+// WebLibre Lite changelog
+// v0.4.0 (stage 2): bookmark and extension toolbar buttons removed from the registry.
+
 /*
  * Copyright (c) 2024-2026 Fabian Freund.
  *
@@ -204,17 +207,6 @@ final List<ToolbarButtonDefinition> toolbarButtonRegistry = [
         icon: const Icon(Icons.history),
       );
     },
-  ),
-  ToolbarButtonDefinition(
-    spec: bookmarksToolbarButtonSpec,
-    icon: MdiIcons.bookmarkMultiple,
-    builder: (scope, context, ref) => _BookmarkToolbarButton(scope: scope),
-  ),
-  ToolbarButtonDefinition(
-    spec: bookmarkToggleToolbarButtonSpec,
-    icon: Icons.bookmark_border,
-    builder: (scope, context, ref) =>
-        _BookmarkToggleToolbarButton(scope: scope),
   ),
   ToolbarButtonDefinition(
     spec: shareToolbarButtonSpec,
@@ -601,21 +593,6 @@ final List<ToolbarButtonDefinition> toolbarButtonRegistry = [
         );
       }
       return _FontToolbarButton(selectedTabId: scope.selectedTabId);
-    },
-  ),
-  ToolbarButtonDefinition(
-    spec: extensionShortcutToolbarButtonSpec,
-    icon: MdiIcons.puzzle,
-    isPrimaryAvailable: (scope, ref) => ref.read(
-      webExtensionsStateProvider(
-        WebExtensionActionType.browser,
-      ).select((value) => value.values.any((extension) => extension.enabled)),
-    ),
-    builder: (scope, context, ref) {
-      if (scope.isPreview) {
-        return IconButton(onPressed: () {}, icon: const Icon(MdiIcons.puzzle));
-      }
-      return const _ExtensionShortcutToolbarButton();
     },
   ),
   ToolbarButtonDefinition(
