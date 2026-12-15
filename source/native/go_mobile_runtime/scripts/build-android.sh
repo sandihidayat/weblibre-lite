@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# WebLibre Lite changelog
+# v0.3.0: no NaiveProxy, QUIC, WireGuard, gVisor or Clash API.
 
 set -euo pipefail
 
@@ -28,7 +30,7 @@ INSTALL_GOMOBILE=1
 ALLOW_DIRTY=0
 DEBUG=0
 
-DEFAULT_TAGS="with_conntrack,with_gvisor,with_quic,with_wireguard,with_utls,with_naive_outbound,with_clash_api,badlinkname,tfogo_checklinkname0,netcgo"
+DEFAULT_TAGS="with_conntrack,with_utls,badlinkname,tfogo_checklinkname0,netcgo"
 GO_MOBILE_TAGS="${GO_MOBILE_TAGS:-$DEFAULT_TAGS}"
 
 usage() {

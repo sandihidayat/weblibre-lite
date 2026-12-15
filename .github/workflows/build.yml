@@ -1,19 +1,12 @@
 # Changelog
+# v0.3.1 (2026-12-15): builds the source folder of this repository; no upstream
+#                      download, no patch step, no extract_libs or diagnostic inputs.
 # v0.1.0 (2026-12-14): first version. arm64-only WebLibre Lite APK from
 #                      upstream v0.50.0-alpha-7, no self-updater (fdroid flavor).
 name: Build WebLibre Lite
 
 on:
   workflow_dispatch:
-    inputs:
-      extract_libs:
-        description: Extract native libraries (upstream behavior, use if the default build crashes)
-        type: boolean
-        default: false
-      diagnostic:
-        description: Debuggable build for measuring app data over adb
-        type: boolean
-        default: false
 
 permissions:
   contents: read
@@ -43,27 +36,7 @@ jobs:
 
       - uses: actions/checkout@v7.0.1
         with:
-          path: lite
           persist-credentials: false
-
-      - uses: actions/checkout@v7.0.1
-        with:
-          repository: FaFre/WebLibre
-          ref: v0.50.0-alpha-7
-          path: upstream
-          persist-credentials: false
-
-      - name: Check upstream commit and patch
-        env:
-          EXTRACT_LIBS: ${{ inputs.extract_libs }}
-          DIAGNOSTIC: ${{ inputs.diagnostic }}
-        run: |
-          set -euo pipefail
-          test "$(git -C upstream rev-parse HEAD)" = "4305faa7c36b684b5e0cc0ee49412a542ca233b0"
-          flags=()
-          if [[ "$EXTRACT_LIBS" == "true" ]]; then flags+=(--extract-libs); fi
-          if [[ "$DIAGNOSTIC" == "true" ]]; then flags+=(--diagnostic); fi
-          python3 lite/patch.py upstream "${flags[@]}"
 
       - uses: actions/setup-java@v6.2.0
         with:
@@ -81,7 +54,7 @@ jobs:
           package-manager-cache: false
 
       - name: Install Android NDK
-        working-directory: upstream
+        working-directory: source
         run: |
           set -euo pipefail
           version="$(sed -n 's/^weblibre\.ndkVersion[[:space:]]*=[[:space:]]*//p' apps/weblibre/android/gradle.properties)"
@@ -104,7 +77,7 @@ jobs:
           cache: false
 
       - name: Prepare workspace
-        working-directory: upstream
+        working-directory: source
         run: |
           set -euo pipefail
           dart pub global activate melos 7.8.1
@@ -113,7 +86,7 @@ jobs:
           melos run build-components --no-select
 
       - name: Build native runtime (arm64)
-        working-directory: upstream
+        working-directory: source
         env:
           SING_BOX_SOURCE: ${{ runner.temp }}/sing-box
           IPTPROXY_SOURCE: ${{ runner.temp }}/IPtProxy
@@ -129,7 +102,7 @@ jobs:
           melos run build-go-runtime --no-select
 
       - name: Build APK
-        working-directory: upstream/apps/weblibre
+        working-directory: source/apps/weblibre
         env:
           KEY_JKS: ${{ secrets.KEY_JKS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
@@ -145,13 +118,13 @@ jobs:
       - name: Report APK contents
         run: |
           set -euo pipefail
-          apk="$(ls upstream/apps/weblibre/build/app/outputs/apk/fdroidStable/release/*arm64*.apk)"
+          apk="$(ls source/apps/weblibre/build/app/outputs/apk/fdroidStable/release/*arm64*.apk)"
           ls -l "$apk"
           unzip -v "$apk" | sort -k1,1nr | sed -n 1,30p
 
       - uses: actions/upload-artifact@v7.0.2
         with:
           name: weblibre-lite-arm64
-          path: upstream/apps/weblibre/build/app/outputs/apk/fdroidStable/release/*arm64*.apk
+          path: source/apps/weblibre/build/app/outputs/apk/fdroidStable/release/*arm64*.apk
           if-no-files-found: error
           retention-days: 7

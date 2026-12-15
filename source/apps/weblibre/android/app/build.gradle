@@ -1,3 +1,6 @@
+// WebLibre Lite changelog
+// v0.1.0: app ID and name, native libraries stay in the APK.
+
 plugins {
     id "com.android.application"
     id "org.jetbrains.kotlin.plugin.compose" version "2.4.21"
@@ -37,7 +40,7 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "eu.weblibre.gecko"
+        applicationId = "eu.esha.weblibrelite"
         // https://api.flutter.dev/flutter/widgets/AndroidView-class.html
         minSdkVersion = 26
         targetSdk = 37
@@ -88,7 +91,7 @@ android {
 
         stable {
             dimension "track"
-            manifestPlaceholders = [appName: "WebLibre", enableImpeller: "false"]
+            manifestPlaceholders = [appName: "WebLibre Lite", enableImpeller: "false"]
             buildConfigField "String", "TRACK", '"stable"'
             buildConfigField "String", "RENDERER", '"skia"'
         }
@@ -193,14 +196,14 @@ android {
         // https://bugzilla.mozilla.org/show_bug.cgi?id=1865634
         packagingOptions {
             jniLibs {
-                it.useLegacyPackaging = true
+                it.useLegacyPackaging = false
             }
         }
     }
 
     packagingOptions {
         jniLibs {
-            useLegacyPackaging true
+            useLegacyPackaging false
         }
     }
 

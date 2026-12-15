@@ -1,3 +1,6 @@
+// WebLibre Lite changelog
+// v0.2.0: Google search default, 30-day history.
+
 /*
  * Copyright (c) 2024-2026 Fabian Freund.
  *
@@ -41,7 +44,7 @@ part 'general_settings.g.dart';
 
 const _fallbackSearchProvider = BangKey(
   group: BangGroup.general,
-  trigger: 'wikipedia',
+  trigger: 'g',
 );
 const _fallbackAutocompleteProvider = SearchSuggestionProviders.none;
 
@@ -1009,7 +1012,7 @@ class GeneralSettings with FastEquatable {
            sequentialTabNavigationCrossContainers ?? true,
        sequentialTabNavigationLoop = sequentialTabNavigationLoop ?? false,
        historyAutoCleanInterval =
-           historyAutoCleanInterval ?? const Duration(days: 90),
+           historyAutoCleanInterval ?? const Duration(days: 30),
        tabViewBottomSheet = tabViewBottomSheet ?? false,
        tabBarShowContextualBar = tabBarShowContextualBar ?? true,
        tabBarPosition = tabBarPosition ?? TabBarPositionSetting.auto,

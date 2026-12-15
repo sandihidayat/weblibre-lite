@@ -3,46 +3,40 @@ Changelog
 v0.1.0 (2026-12-14): first version. Build setup, size changes, measurement steps.
 v0.2.0 (2026-12-15): simpler defaults for new installs.
 v0.3.0 (2026-12-15): smaller proxy runtime.
+v0.3.1 (2026-12-15): changes are now committed in `source/`; patch.py removed; workflow builds this repository.
 -->
-# WebLibre Lite v0.3.0
+# WebLibre Lite v0.3.1
 
-Patch set and cloud build for WebLibre v0.50.0-alpha-7 (AGPL-3.0). Not yet built or tested on a phone.
+Modified copy of WebLibre v0.50.0-alpha-7 (AGPL-3.0, upstream commit 4305faa7c36b684b5e0cc0ee49412a542ca233b0) in `source/`.
+The workflow builds `source/` as it is in this repository. It downloads no upstream code.
 
-## Changes
-| Change | Effect |
+## Changes by version
+| Version | Change |
 |---|---|
-| App ID `eu.esha.weblibrelite`, name WebLibre Lite | Installs beside upstream |
-| `fdroidStable` flavor | No self-updater |
-| arm64-v8a only | Smaller, faster build |
-| Native libraries stay inside the APK | Larger APK file, smaller installed size expected |
-| HTTP disk cache 40 MiB, media cache 32 MiB | Limits cache growth (one shared limit, not per container) |
+| v0.1.0 | App ID `eu.esha.weblibrelite`, name WebLibre Lite; native libraries stay inside the APK; HTTP disk cache 40 MiB and media cache 32 MiB (shared, not per container) |
+| v0.2.0 | Google search default; 30-day history; new containers start with cookie isolation on; "Just browsing" shows containers and proxy controls and installs no uBlock; manual proxy entry without expert mode |
+| v0.3.0 | Proxy runtime built without NaiveProxy, QUIC, WireGuard, gVisor and Clash API |
+| v0.3.1 | Edits live in `source/`; workflow builds them directly |
 
-Defaults for new installs (v0.2.0):
-- Google search, 30-day history, new containers start with cookie isolation on.
-- "Just browsing" shows containers and proxy controls, keeps the other optional features hidden, and installs no uBlock.
-- Manual proxy entry does not need expert mode.
+Every modified source file starts with a `WebLibre Lite changelog` comment, except `settings.json` (JSON has no comments).
+To see all changes against upstream, compare `source/` with the upstream tag.
 
-On first start choose **Just browsing**.
-
-v0.3.0 builds the proxy runtime without NaiveProxy, QUIC (Hysteria, TUIC, DNS over QUIC or HTTP/3), WireGuard, gVisor and Clash API. Profiles of those types can still be created but will not connect. SOCKS5 and HTTP should be unaffected (not yet tested).
-
-Not included yet: removing the code and remaining menu entries for extensions, bookmarks, Tor, extra search engines and profiles; per-container identity.
+## Modified files (all under `source/`)
+| File | Version |
+|---|---|
+| `apps/weblibre/android/app/build.gradle` | v0.1.0 |
+| `apps/weblibre/assets/preferences/settings.json` | v0.1.0 |
+| `apps/weblibre/lib/features/user/data/models/general_settings.dart` | v0.2.0 |
+| `apps/weblibre/lib/domain/feature_policy/feature_policy_registry.dart` | v0.2.0 |
+| `apps/weblibre/lib/features/geckoview/features/tabs/presentation/screens/container_edit.dart` | v0.2.0 |
+| `native/go_mobile_runtime/scripts/build-android.sh` | v0.3.0 |
 
 ## Build
-1. Create a GitHub repository and upload `patch.py` and `.github/workflows/build.yml`, keeping the paths.
-2. Create a signing key once. Keep the file and password: updates need the same key.
-   ```
-   keytool -genkeypair -keystore esha.jks -storetype JKS -alias esha -keyalg RSA -keysize 4096 -validity 10000
-   base64 -w0 esha.jks
-   ```
-3. Repository Settings > Secrets and variables > Actions: add `KEY_JKS` (the base64 output), `KEY_PASSWORD`, `KEY_ALIAS` (`esha`).
-4. Actions > Build WebLibre Lite > Run workflow. Download the `weblibre-lite-arm64` artifact.
+Repository secrets `KEY_JKS`, `KEY_PASSWORD` and `KEY_ALIAS` must exist (same signing key every time, or updates will not install over the old app).
+Actions > Build WebLibre Lite > Run workflow, then download the `weblibre-lite-arm64` artifact.
 
-If the app crashes on start, rebuild with `extract_libs` checked.
+## Not done yet
+Removing extensions, bookmarks, Tor, extra search engines and profiles; per-container identity.
+The earlier `extract_libs` and `diagnostic` build options are gone with the patch step. A native-library crash on start would need a code change in `build.gradle` instead.
 
-## Find what fills Data
-Build with `diagnostic` checked, install, use it until it grows, then with USB debugging on:
-```
-adb shell "run-as eu.esha.weblibrelite du -k . | sort -rn | head -40"
-```
-A diagnostic build lets anyone with adb access read your logins. Install a normal build over it afterwards (same key, data kept).
+On first start choose **Just browsing**.

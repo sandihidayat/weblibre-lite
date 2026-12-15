@@ -1,3 +1,6 @@
+// WebLibre Lite changelog
+// v0.2.0: "Just browsing" keeps containers and proxies, no uBlock, manual proxy without expert mode.
+
 /*
  * Copyright (c) 2024-2026 Fabian Freund.
  *
@@ -335,7 +338,7 @@ enum FeatureId {
   extensionsUblockStarter(
     'extensions.ublock_starter',
     FeaturePolicy.locked(
-      initial: PresetValues.all(PolicyToken.recommendInstall),
+      initial: PresetValues.all(PolicyToken.unchangedAppDefault),
     ),
   ),
 
@@ -640,7 +643,7 @@ enum FeatureId {
     FeaturePolicy.guarded(
       [VisibilitySwitch.containers],
       initial: PresetValues(
-        average: PolicyToken.uiHidden,
+        average: PolicyToken.uiShown,
         advanced: PolicyToken.uiShown,
         expert: PolicyToken.uiShown,
       ),
@@ -994,7 +997,6 @@ enum FeatureId {
     'connections.manual_proxy_config',
     FeaturePolicy.guarded([
       VisibilitySwitch.connections,
-      VisibilitySwitch.expertDetails,
     ]),
   ),
 
@@ -1097,7 +1099,7 @@ enum FeatureId {
     'switch.containers',
     FeaturePolicy.visibilitySwitch(
       PresetValues(
-        average: PolicyToken.disabled,
+        average: PolicyToken.enabled,
         advanced: PolicyToken.enabled,
         expert: PolicyToken.enabled,
       ),
@@ -1121,7 +1123,7 @@ enum FeatureId {
     'switch.connections',
     FeaturePolicy.visibilitySwitch(
       PresetValues(
-        average: PolicyToken.disabled,
+        average: PolicyToken.enabled,
         advanced: PolicyToken.enabled,
         expert: PolicyToken.enabled,
       ),

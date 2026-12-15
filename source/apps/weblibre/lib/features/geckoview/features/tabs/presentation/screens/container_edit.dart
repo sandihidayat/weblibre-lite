@@ -1,3 +1,6 @@
+// WebLibre Lite changelog
+// v0.2.0: new containers start with cookie isolation on.
+
 /*
  * Copyright (c) 2024-2026 Fabian Freund.
  *
@@ -113,7 +116,8 @@ class ContainerEditScreen extends HookConsumerWidget {
     final useCustomColor = useState(initialContainer.metadata.useCustomColor);
     final selectedIcon = useState(initialContainer.metadata.iconData);
     final contextualIdentity = useState(
-      initialContainer.metadata.contextualIdentity,
+      initialContainer.metadata.contextualIdentity ??
+          (_mode == _DialogMode.create ? uuid.v4() : null),
     );
     final proxyConnectionId = useState<ProxyConnectionId?>(
       initialContainer.metadata.proxyConnectionId,

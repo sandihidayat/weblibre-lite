@@ -1200,6 +1200,27 @@
         }
     },
     "system": {
+    "WebLibre Lite Storage": {
+        "description": "WebLibre Lite cache limits",
+        "preferences": {
+            "browser.cache.disk.smart_size.enabled": {
+                "value": false,
+                "title": "Use a fixed disk cache size"
+            },
+            "browser.cache.disk.capacity": {
+                "value": 40960,
+                "title": "Disk cache limit in KiB (40 MiB)"
+            },
+            "browser.cache.disk.max_entry_size": {
+                "value": 5120,
+                "title": "Largest cached file in KiB (5 MiB)"
+            },
+            "media.cache_size": {
+                "value": 32768,
+                "title": "Media cache limit in KiB (32 MiB)"
+            }
+        }
+    },
         "Telemetry": {
             "description": "Engine telemetry switches no setting exposes",
             "preferences": {
