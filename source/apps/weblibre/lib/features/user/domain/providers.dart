@@ -1,3 +1,6 @@
+// WebLibre Lite changelog
+// v0.4.0 (stage 3): canSwitchProfiles always false (one profile only).
+
 /*
  * Copyright (c) 2024-2026 Fabian Freund.
  *
@@ -140,20 +143,9 @@ bool canSwitchProfiles(Ref ref) {
   // Still loading counts as more than one: the switcher works with any
   // number of profiles, while this profile's own controls would leave a user
   // with several unable to switch (P5).
-  final severalProfiles = ref.watch(
-    profileRepositoryProvider.select(
-      (profiles) => switch (profiles.value) {
-        final list? => list.length > 1,
-        null => true,
-      },
-    ),
-  );
-  final profilesShown = ref.watch(
-    shownFeaturesProvider.select(
-      (features) => features.contains(FeatureId.profilesMulti),
-    ),
-  );
-  return severalProfiles || profilesShown;
+  // WebLibre Lite: one profile only, so the switcher is never offered. The
+  // profile entry always opens this profile's own controls.
+  return false;
 }
 
 /// The backup folder's name as the user knows it, or null when none is chosen.

@@ -1,3 +1,6 @@
+// WebLibre Lite changelog
+// v0.4.0 (stage 3): add-profile button and startup prompt tile removed.
+
 /*
  * Copyright (c) 2024-2026 Fabian Freund.
  *
@@ -78,12 +81,8 @@ class ProfileListScreen extends HookConsumerWidget {
               itemCount: profiles.length + 1,
               itemBuilder: (context, index) {
                 if (index == 0) {
-                  return HiddenFeatureGate.feature(
-                    FeatureId.profilesMulti,
-                    inForce: profiles.length > 1 || promptOn,
-                    indicator: true,
-                    child: const _StartupPromptTile(),
-                  );
+                  // WebLibre Lite: startup prompt tile removed (one profile).
+                  return const SizedBox.shrink();
                 }
 
                 final profile = profiles[index - 1];
@@ -119,15 +118,7 @@ class ProfileListScreen extends HookConsumerWidget {
           loading: () => const Center(child: CircularProgressIndicator()),
         ),
       ),
-      floatingActionButton: HiddenFeatureGate.feature(
-        FeatureId.profilesMulti,
-        child: FloatingActionButton(
-          onPressed: () async {
-            await CreateProfileRoute().push(context);
-          },
-          child: const Icon(Icons.person_add),
-        ),
-      ),
+      // WebLibre Lite: no add-profile button (one profile only).
     );
   }
 }
