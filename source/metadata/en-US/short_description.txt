@@ -1,0 +1,1 @@
+Private Gecko browser with containers, web apps, Tor/VPN, and on-device search
