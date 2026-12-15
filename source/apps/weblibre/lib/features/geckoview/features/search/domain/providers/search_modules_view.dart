@@ -1,4 +1,5 @@
 // WebLibre Lite changelog
+// v0.4.0 (stage 4b): also quote, recent articles, article results and popular sites are no longer offered.
 // v0.4.0 (stage 2): search engine chips, frequent bangs and bookmark results are no longer offered.
 
 /*
@@ -130,10 +131,8 @@ enum ModuleSurface {
       (type: SearchModuleType.quickActions, visible: true),
       (type: SearchModuleType.topSites, visible: true),
       (type: SearchModuleType.recentTabs, visible: true),
-      (type: SearchModuleType.quote, visible: true),
       (type: SearchModuleType.recentHistory, visible: false),
       (type: SearchModuleType.historyHighlights, visible: false),
-      (type: SearchModuleType.recentArticles, visible: false),
       (type: SearchModuleType.containers, visible: false),
     ],
   ),
@@ -152,13 +151,11 @@ enum ModuleSurface {
       // query and a match (see the search surface), and stays offered here so
       // it can still be switched on and moved.
       (type: SearchModuleType.actions, visible: false),
-      (type: SearchModuleType.recentArticles, visible: true),
       (type: SearchModuleType.recentTabs, visible: true),
       (type: SearchModuleType.recentHistory, visible: true),
       (type: SearchModuleType.historyHighlights, visible: true),
       (type: SearchModuleType.containers, visible: true),
       // Offered but off, so adding it leaves existing new-tab pages untouched.
-      (type: SearchModuleType.quote, visible: false),
     ],
   ),
 
@@ -169,9 +166,7 @@ enum ModuleSurface {
       (type: SearchModuleType.searchSuggestions, visible: true),
       (type: SearchModuleType.tabs, visible: true),
       (type: SearchModuleType.actions, visible: true),
-      (type: SearchModuleType.articles, visible: true),
       (type: SearchModuleType.combinedHistory, visible: true),
-      (type: SearchModuleType.popularSites, visible: true),
     ],
   );
 

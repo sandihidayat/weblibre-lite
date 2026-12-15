@@ -17,6 +17,7 @@ The workflow builds `source/` as it is in this repository. It downloads no upstr
 | v0.2.0 | Google search default; 30-day history; new containers start with cookie isolation on; "Just browsing" shows containers and proxy controls and installs no uBlock; manual proxy entry without expert mode |
 | v0.3.0 | Proxy runtime built without NaiveProxy, QUIC, WireGuard, gVisor and Clash API |
 | v0.3.1 | Edits live in `source/`; workflow builds them directly |
+| v0.4.0 stage 4b | Quote, recent articles, article results and popular sites removed from the home, new-tab and search layouts (search_modules_view.dart, preset_bindings.dart). Share and copy link kept on purpose: they share a feature id with export. Onboarding is not replaced; pick "Just browsing". |
 | v0.4.0 stage 4a | 64 features are hidden centrally in `GeneralSettings.isFeatureShown` through `liteHiddenFeatures`: bookmarks, bangs, WebLibre Search, extensions, uBlock, AI, RSS, Small Web, supporter, sync, send to device, web apps, reader mode, translation, QR, web push, unshortener, intent gatekeeper, remembered link rules, split view, tree tabs, sleep, freeze, strict and wildcard containers, tab groups and stacking modes, toolbar and menu customization, side panel, gestures, shortcut customization, isolated-tab options, screenshot protection, Tor, verbose logs, self-update. Code is not deleted. |
 | v0.4.0 stage 3 | One profile only, for every preset: the switcher is never offered, the profile list has no add-profile button and no startup prompt tile. The profile menu entry still opens this profile's lock, password and backup. Profile code is not deleted. |
 | v0.4.0 stage 2 | Bookmarks, extensions, extra search engines hidden (entry points removed, code stays): menu rows and extensions section, toolbar buttons, settings sections, search results module, engine chips, frequent bangs, bang and custom engine settings. |
@@ -53,7 +54,7 @@ Repository secrets `KEY_JKS`, `KEY_PASSWORD` and `KEY_ALIAS` must exist (same si
 Actions > Build WebLibre Lite > Run workflow, then download the `weblibre-lite-arm64` artifact.
 
 ## Not done yet
-Stage 4b: onboarding presets, popular sites, quotes, wallpaper, widgets, quick actions, share/export; per-container identity. The Tor screens are not deleted from the Dart code yet, only the native side is gone.
+Per-container identity, home-screen shortcut per container site, cache-only clearing, per-container data size, fixed setup instead of onboarding; per-container identity. The Tor screens are not deleted from the Dart code yet, only the native side is gone.
 The earlier `extract_libs` and `diagnostic` build options are gone with the patch step. A native-library crash on start would need a code change in `build.gradle` instead.
 
 On first start choose **Just browsing**.
