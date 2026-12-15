@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # WebLibre Lite changelog
 # v0.3.0: no NaiveProxy, QUIC, WireGuard, gVisor or Clash API.
+# v0.4.0 (stage 1): IPtProxy and dnstt removed (Tor is gone).
 
 set -euo pipefail
 
@@ -17,11 +18,8 @@ DEFAULT_ANDROID_NDK_VERSION="$(
 )"
 
 DEFAULT_SING_BOX_SOURCE="$(cd "$REPO_ROOT/.." && pwd -P)/sing-box"
-DEFAULT_IPTPROXY_SOURCE="$(cd "$REPO_ROOT/.." && pwd -P)/IPtProxy"
 
 SING_BOX_SOURCE="${SING_BOX_SOURCE:-$DEFAULT_SING_BOX_SOURCE}"
-IPTPROXY_SOURCE="${IPTPROXY_SOURCE:-$DEFAULT_IPTPROXY_SOURCE}"
-DNSTT_SOURCE="${DNSTT_SOURCE:-$IPTPROXY_SOURCE/dnstt}"
 OUTPUT_AAR="${OUTPUT_AAR:-$RUNTIME_DIR/build/weblibre-go.aar}"
 TARGET="${TARGET:-android}"
 ANDROID_API="${ANDROID_API:-24}"
@@ -37,23 +35,21 @@ usage() {
   cat <<'EOF'
 Usage: build-android.sh [options]
 
-Build the combined WebLibre gomobile Android AAR containing sing-box libbox and IPtProxy.
+Build the combined WebLibre gomobile Android AAR containing sing-box libbox.
 
 Options:
   --sing-box-source PATH      sing-box checkout (default: ../sing-box)
-  --iptproxy-source PATH      IPtProxy checkout (default: ../IPtProxy)
-  --dnstt-source PATH         dnstt checkout (default: <IPtProxy>/dnstt)
   --output PATH               destination AAR (default: native/go_mobile_runtime/build/weblibre-go.aar)
   --target TARGET             gomobile target, e.g. android/arm64 (default: android)
   --android-api API           Android API level for gomobile bind (default: 24)
   --tags TAGS                 comma-separated Go build tags
   --debug                     keep debug symbols
-  --allow-dirty               allow dirty sing-box/IPtProxy source trees
+  --allow-dirty               allow dirty sing-box source tree
   --skip-install-gomobile     require gomobile/gobind in GOPATH/bin
   -h, --help                  show this help
 
 Environment:
-  SING_BOX_SOURCE, IPTPROXY_SOURCE, DNSTT_SOURCE, OUTPUT_AAR, TARGET,
+  SING_BOX_SOURCE, OUTPUT_AAR, TARGET,
   ANDROID_API, ANDROID_NDK_VERSION, GO_MOBILE_TAGS, JAVA_HOME, ANDROID_HOME,
   ANDROID_NDK_HOME
 EOF
@@ -63,14 +59,6 @@ while [[ $# -gt 0 ]]; do
   case "$1" in
     --sing-box-source)
       SING_BOX_SOURCE="$2"
-      shift 2
-      ;;
-    --iptproxy-source)
-      IPTPROXY_SOURCE="$2"
-      shift 2
-      ;;
-    --dnstt-source)
-      DNSTT_SOURCE="$2"
       shift 2
       ;;
     --output)
@@ -162,27 +150,7 @@ require_dir "$SING_BOX_SOURCE" "sing-box source"
 require_file "$SING_BOX_SOURCE/go.mod" "sing-box go.mod"
 require_dir "$SING_BOX_SOURCE/experimental/libbox" "sing-box libbox package"
 
-require_dir "$IPTPROXY_SOURCE" "IPtProxy source"
-require_file "$IPTPROXY_SOURCE/IPtProxy.go/go.mod" "IPtProxy go.mod"
-require_dir "$DNSTT_SOURCE" "dnstt source"
-require_file "$DNSTT_SOURCE/go.mod" "dnstt go.mod"
-
 verify_git_pin "$SING_BOX_SOURCE" "sing-box" "$SING_BOX_TAG" "$SING_BOX_COMMIT"
-verify_git_pin "$IPTPROXY_SOURCE" "IPtProxy" "$IPTPROXY_TAG" "$IPTPROXY_COMMIT"
-
-read -r _ _ iptproxy_dnstt_commit _ <<< "$(git -C "$IPTPROXY_SOURCE" ls-tree "$IPTPROXY_TAG" dnstt)"
-if [[ "$iptproxy_dnstt_commit" != "$DNSTT_COMMIT" ]]; then
-  echo "IPtProxy tag $IPTPROXY_TAG points dnstt to $iptproxy_dnstt_commit, expected $DNSTT_COMMIT" >&2
-  exit 1
-fi
-
-if [[ -d "$DNSTT_SOURCE/.git" ]]; then
-  dnstt_head="$(git -C "$DNSTT_SOURCE" rev-parse HEAD)"
-  if [[ "$dnstt_head" != "$DNSTT_COMMIT" ]]; then
-    echo "dnstt checkout is at $dnstt_head, expected $DNSTT_COMMIT." >&2
-    exit 1
-  fi
-fi
 
 if [[ -z "${JAVA_HOME:-}" && -x /usr/lib/jvm/java-17-openjdk/bin/java ]]; then
   export JAVA_HOME=/usr/lib/jvm/java-17-openjdk
@@ -282,12 +250,9 @@ go 1.26.10
 require (
 	github.com/sagernet/gomobile $GOMOBILE_VERSION
 	github.com/sagernet/sing-box $SING_BOX_TAG
-	github.com/tladesignz/IPtProxy.git v0.0.0
 )
 
 replace github.com/sagernet/sing-box => $SING_BOX_SOURCE
-replace github.com/tladesignz/IPtProxy.git => $IPTPROXY_SOURCE/IPtProxy.go
-replace www.bamsoftware.com/git/dnstt.git => $DNSTT_SOURCE
 EOF
 
 cat > "$WORK_DIR/tools.go" <<'EOF'
@@ -297,7 +262,6 @@ import (
 	_ "github.com/sagernet/gomobile"
 	_ "github.com/sagernet/gomobile/bind"
 	_ "github.com/sagernet/sing-box/experimental/libbox"
-	_ "github.com/tladesignz/IPtProxy.git"
 )
 EOF
 
@@ -327,7 +291,6 @@ args+=(-ldflags "$LDFLAGS")
 
 args+=(
   github.com/sagernet/sing-box/experimental/libbox
-  github.com/tladesignz/IPtProxy.git
 )
 
 # Go 1.27.4 tightened cgo's linker allowlist. The pinned Cronet modules use

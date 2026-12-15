@@ -1,3 +1,5 @@
+// WebLibre Lite changelog
+// v0.4.0 (stage 1): dropped tor-android, jtorctl and the gomobile AAR requirement.
 group = "eu.weblibre.flutter_tor"
 version = "1.0-SNAPSHOT"
 
@@ -17,16 +19,6 @@ allprojects {
         google()
         mavenCentral()
         maven { url = uri("https://jitpack.io") }
-    }
-}
-
-def weblibreGoMobileAar = file("../../../native/go_mobile_runtime/build/weblibre-go.aar")
-def requireWebLibreGoMobileAar = {
-    if (!weblibreGoMobileAar.exists()) {
-        throw new GradleException(
-            "Missing combined gomobile runtime AAR: ${weblibreGoMobileAar}. " +
-                "Run native/go_mobile_runtime/scripts/build-android.sh from the repository root."
-        )
     }
 }
 
@@ -53,14 +45,6 @@ android {
     }
 
     dependencies {
-        // Tor core libraries
-        implementation("info.guardianproject:tor-android:0.4.9.14")
-        implementation("info.guardianproject:jtorctl:0.4.5.7")
-
-        // Pluggable transports are provided by the app-level combined gomobile AAR.
-        requireWebLibreGoMobileAar()
-        compileOnly(files(weblibreGoMobileAar))
-
         // Coroutines for async operations
         implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0")
         implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")

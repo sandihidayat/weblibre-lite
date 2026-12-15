@@ -17,6 +17,7 @@ The workflow builds `source/` as it is in this repository. It downloads no upstr
 | v0.2.0 | Google search default; 30-day history; new containers start with cookie isolation on; "Just browsing" shows containers and proxy controls and installs no uBlock; manual proxy entry without expert mode |
 | v0.3.0 | Proxy runtime built without NaiveProxy, QUIC, WireGuard, gVisor and Clash API |
 | v0.3.1 | Edits live in `source/`; workflow builds them directly |
+| v0.4.0 stage 1 | Tor and IPtProxy removed: no `libtor`, no tor-android, no GeoIP files (about 25 MB uncompressed), no IPtProxy or dnstt in the Go runtime. The `flutter_tor` package stays as an empty stub so the Dart code still compiles; Tor and pluggable transports always fail to start. |
 
 Every modified source file starts with a `WebLibre Lite changelog` comment, except `settings.json` (JSON has no comments).
 To see all changes against upstream, compare `source/` with the upstream tag.
@@ -29,14 +30,20 @@ To see all changes against upstream, compare `source/` with the upstream tag.
 | `apps/weblibre/lib/features/user/data/models/general_settings.dart` | v0.2.0 |
 | `apps/weblibre/lib/domain/feature_policy/feature_policy_registry.dart` | v0.2.0 |
 | `apps/weblibre/lib/features/geckoview/features/tabs/presentation/screens/container_edit.dart` | v0.2.0 |
-| `native/go_mobile_runtime/scripts/build-android.sh` | v0.3.0 |
+| `native/go_mobile_runtime/scripts/build-android.sh` | v0.4.0 |
+| `native/go_mobile_runtime/pins.env` | v0.4.0 (IPtProxy and dnstt pins removed) |
+| `native/go_mobile_runtime/README.md` | v0.4.0 |
+| `packages/flutter_tor/android/src/main/kotlin/eu/weblibre/flutter_tor/FlutterTorPlugin.kt` | v0.4.0 (stub) |
+| `packages/flutter_tor/android/build.gradle`, `AndroidManifest.xml`, `consumer-rules.pro` | v0.4.0 |
+| `packages/flutter_tor/android/src/main/{assets,res}`, 8 Tor Kotlin files, 1 test | v0.4.0 (deleted) |
+| `.github/workflows/build.yml` | v0.4.0 |
 
 ## Build
 Repository secrets `KEY_JKS`, `KEY_PASSWORD` and `KEY_ALIAS` must exist (same signing key every time, or updates will not install over the old app).
 Actions > Build WebLibre Lite > Run workflow, then download the `weblibre-lite-arm64` artifact.
 
 ## Not done yet
-Removing extensions, bookmarks, Tor, extra search engines and profiles; per-container identity.
+Removing extensions, bookmarks, extra search engines and profiles; per-container identity. The Tor screens are not deleted from the Dart code yet, only the native side is gone.
 The earlier `extract_libs` and `diagnostic` build options are gone with the patch step. A native-library crash on start would need a code change in `build.gradle` instead.
 
 On first start choose **Just browsing**.

@@ -1,4 +1,5 @@
 # Changelog
+# v0.4.0 (2026-12-15): stage 1, no IPtProxy or dnstt clone (Tor removed).
 # v0.3.1 (2026-12-15): builds the source folder of this repository; no upstream
 #                      download, no patch step, no extract_libs or diagnostic inputs.
 # v0.1.0 (2026-12-14): first version. arm64-only WebLibre Lite APK from
@@ -89,16 +90,12 @@ jobs:
         working-directory: source
         env:
           SING_BOX_SOURCE: ${{ runner.temp }}/sing-box
-          IPTPROXY_SOURCE: ${{ runner.temp }}/IPtProxy
           TARGET: android/arm64
         run: |
           set -euo pipefail
           source native/go_mobile_runtime/pins.env
           git clone https://github.com/SagerNet/sing-box.git "$SING_BOX_SOURCE"
           git -C "$SING_BOX_SOURCE" checkout "$SING_BOX_TAG"
-          git clone https://github.com/tladesignz/IPtProxy.git "$IPTPROXY_SOURCE"
-          git -C "$IPTPROXY_SOURCE" checkout "$IPTPROXY_TAG"
-          git -C "$IPTPROXY_SOURCE" submodule update --init dnstt
           melos run build-go-runtime --no-select
 
       - name: Build APK
