@@ -1,4 +1,5 @@
 // WebLibre Lite changelog
+// v0.5.0: Identity tile (container_identity feature).
 // v0.2.0: new containers start with cookie isolation on.
 
 /*
@@ -30,6 +31,7 @@ import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:weblibre/core/design/display_features.dart';
 import 'package:weblibre/core/uuid.dart';
+import 'package:weblibre/features/container_identity/container_identity.dart';
 import 'package:weblibre/domain/feature_policy/feature_policy.dart';
 import 'package:weblibre/features/app_links/presentation/widgets/container_app_link_settings_dialog.dart';
 import 'package:weblibre/features/geckoview/features/tabs/data/models/container_data.dart';
@@ -598,6 +600,28 @@ class ContainerEditScreen extends HookConsumerWidget {
                                 : null,
                           ),
                         ),
+                        // WebLibre Lite v0.5.0: per-container identity.
+                        if (contextualIdentity.value != null) ...[
+                          const Divider(height: 1, indent: 56),
+                          ListTile(
+                            leading: const Icon(Icons.fingerprint),
+                            title: const Text('Identity'),
+                            subtitle: const Text(
+                              'Timezone, language, WebRTC, fingerprint',
+                            ),
+                            trailing: const Icon(Icons.chevron_right),
+                            onTap: () async {
+                              await Navigator.of(context).push<void>(
+                                MaterialPageRoute<void>(
+                                  builder: (_) => ContainerIdentityScreen(
+                                    contextId: contextualIdentity.value!,
+                                    containerName: initialContainer.name ?? '',
+                                  ),
+                                ),
+                              );
+                            },
+                          ),
+                        ],
                         // Per-container routing is `container.proxy_routing`
                         // (containers and connections shown). This is a task
                         // screen reached while browsing, so a hidden option is

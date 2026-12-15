@@ -1,0 +1,23 @@
+{
+  "manifest_version": 2,
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "identity@esha.eu"
+    }
+  },
+  "name": "Container identity",
+  "version": "1.0",
+  "description": "WebLibre Lite v0.5.0: per-container timezone, language, user agent, geolocation, WebRTC and fingerprint seed.",
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "web_accessible_resources": [],
+  "permissions": [
+    "geckoViewAddons",
+    "nativeMessaging",
+    "storage",
+    "webRequest",
+    "webRequestBlocking",
+    "<all_urls>"
+  ]
+}

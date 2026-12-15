@@ -11,6 +11,7 @@ import eu.weblibre.flutter_mozilla_components.feature.CookieManagerFeature
 import eu.weblibre.flutter_mozilla_components.lifecycle.TabLifecycleRegistry
 import eu.weblibre.flutter_mozilla_components.feature.BrowserExtensionFeature
 import eu.weblibre.flutter_mozilla_components.feature.BuiltInExtensionInstalls
+import eu.weblibre.flutter_mozilla_components.feature.IdentityFeature
 import eu.weblibre.flutter_mozilla_components.feature.MLEngineFeature
 import eu.weblibre.flutter_mozilla_components.feature.ReadabilityExtractFeature
 import eu.weblibre.flutter_mozilla_components.feature.ReaderViewAppearanceFeature
@@ -199,6 +200,8 @@ object EngineProvider {
             //CookieManagerFeature.install(it)
             ContainerProxyFeature.install(it, stateEvents)
             BrowserExtensionFeature.install(it, extensionEvents)
+            // WebLibre Lite v0.5.0: per-container identity
+            IdentityFeature.install(it)
             MLEngineFeature.install(it)
 
             //Install extensions early

@@ -13,6 +13,7 @@ import eu.weblibre.flutter_mozilla_components.api.GeckoTabLifecycleApiImpl
 import eu.weblibre.flutter_mozilla_components.api.GeckoTabLockApiImpl
 import eu.weblibre.flutter_mozilla_components.lifecycle.TabLifecycleRegistry
 import eu.weblibre.flutter_mozilla_components.feature.ContainerProxyFeature
+import eu.weblibre.flutter_mozilla_components.feature.IdentityFeature
 import eu.weblibre.flutter_mozilla_components.feature.SandboxCaptureFeature
 import eu.weblibre.flutter_mozilla_components.pigeons.GeckoBrowserApi
 import eu.weblibre.flutter_mozilla_components.pigeons.GeckoEngineSettingsApi
@@ -104,6 +105,12 @@ class FlutterMozillaComponentsPlugin: FlutterPlugin, ActivityAware {
       it.addEngineLifecycleListener(lifecycle)
     }
     engineLifecycle = lifecycle
+
+    // WebLibre Lite v0.5.0: per-container identity channel
+    IdentityFeature.attachChannel(
+      flutterPluginBinding.binaryMessenger,
+      flutterPluginBinding.applicationContext,
+    )
 
     val router = PointerInputRouter(flutterPluginBinding.binaryMessenger)
     pointerRouter = router

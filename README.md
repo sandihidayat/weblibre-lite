@@ -17,6 +17,7 @@ The workflow builds `source/` as it is in this repository. It downloads no upstr
 | v0.2.0 | Google search default; 30-day history; new containers start with cookie isolation on; "Just browsing" shows containers and proxy controls and installs no uBlock; manual proxy entry without expert mode |
 | v0.3.0 | Proxy runtime built without NaiveProxy, QUIC, WireGuard, gVisor and Clash API |
 | v0.3.1 | Edits live in `source/`; workflow builds them directly |
+| v0.5.0 | Per-container identity (first cut, untested): built-in extension `identity@esha.eu` (timezone, language, geolocation, WebRTC mode, canvas and audio noise seed, optional user agent) registered as one content script per container, plus Accept-Language and User-Agent header rewrite. Kotlin `IdentityFeature` stores identities and talks to Dart over the `eu.esha/identity` MethodChannel. Dart screen opened from the container edit screen ("Identity"). Copy identity exists in the channel but has no button yet. No leak test button yet. |
 | v0.4.0 stage 4b | Quote, recent articles, article results and popular sites removed from the home, new-tab and search layouts (search_modules_view.dart, preset_bindings.dart). Share and copy link kept on purpose: they share a feature id with export. Onboarding is not replaced; pick "Just browsing". |
 | v0.4.0 stage 4a | 64 features are hidden centrally in `GeneralSettings.isFeatureShown` through `liteHiddenFeatures`: bookmarks, bangs, WebLibre Search, extensions, uBlock, AI, RSS, Small Web, supporter, sync, send to device, web apps, reader mode, translation, QR, web push, unshortener, intent gatekeeper, remembered link rules, split view, tree tabs, sleep, freeze, strict and wildcard containers, tab groups and stacking modes, toolbar and menu customization, side panel, gestures, shortcut customization, isolated-tab options, screenshot protection, Tor, verbose logs, self-update. Code is not deleted. |
 | v0.4.0 stage 3 | One profile only, for every preset: the switcher is never offered, the profile list has no add-profile button and no startup prompt tile. The profile menu entry still opens this profile's lock, password and backup. Profile code is not deleted. |
@@ -45,6 +46,11 @@ To see all changes against upstream, compare `source/` with the upstream tag.
 | `.../contextual_toolbar/domain/entities/toolbar_button_spec.dart`, `presentation/toolbar_button_registry.dart` | v0.4.0 stage 2 |
 | `.../browser/presentation/widgets/tab_menu.dart`, `container_menu.dart` | v0.4.0 stage 2 |
 | `.../search/domain/providers/search_modules_view.dart`, `onboarding/domain/services/preset_bindings.dart` | v0.4.0 stage 2 |
+| `packages/flutter_mozilla_components/android/src/main/assets/extensions/identity/{manifest.json,background.js,inject.js}` | v0.5.0 (new) |
+| `packages/flutter_mozilla_components/android/.../feature/IdentityFeature.kt` | v0.5.0 (new) |
+| `.../flutter_mozilla_components/EngineProvider.kt`, `FlutterMozillaComponentsPlugin.kt` | v0.5.0 |
+| `apps/weblibre/lib/features/container_identity/container_identity.dart` | v0.5.0 (new) |
+| `.../tabs/presentation/screens/container_edit.dart` | v0.5.0 |
 | `.../user/data/models/general_settings.dart` | v0.4.0 stage 4a |
 | `.../user/domain/providers.dart`, `user/domain/presentation/screens/profile_list.dart` | v0.4.0 stage 3 |
 | `.../settings/presentation/screens/settings.dart`, `browsing_settings.dart`, `search_settings.dart` | v0.4.0 stage 2 |
