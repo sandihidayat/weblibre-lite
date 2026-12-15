@@ -1,93 +1,45 @@
-# WebLibre Lite
+<!--
+Changelog
+v0.1.0 (2026-12-14): first version. Build setup, size changes, measurement steps.
+v0.2.0 (2026-12-15): simpler defaults for new installs.
+-->
+# WebLibre Lite v0.2.0
 
-A small patch and GitHub Actions build setup for **WebLibre v0.50.0-alpha-7**. The result is an ARM64 Android APK with a separate application ID, the `fdroidStable` flavor, and conservative browser/media cache limits.
+Patch set and cloud build for WebLibre v0.50.0-alpha-7 (AGPL-3.0). Not yet built or tested on a phone.
 
-This repository does **not** contain the upstream WebLibre source code. The workflow checks out the pinned upstream release during the build, applies `patch.py`, and builds the APK.
-
-## What this changes
-
+## Changes
 | Change | Effect |
 |---|---|
-| Application ID `eu.esha.weblibrelite` | Installs beside the upstream WebLibre app |
-| App name `WebLibre Lite` | Uses a separate visible app name |
-| `fdroidStable` flavor | Builds without the upstream self-updater |
-| ARM64 only | Smaller build targeted at modern 64-bit Android devices |
-| Native libraries remain inside the APK by default | May reduce installed extracted-library storage; use the fallback option if startup crashes |
-| HTTP disk cache: 40 MiB | Limits browser disk-cache growth |
-| Media cache: 32 MiB | Limits media-cache growth |
+| App ID `eu.esha.weblibrelite`, name WebLibre Lite | Installs beside upstream |
+| `fdroidStable` flavor | No self-updater |
+| arm64-v8a only | Smaller, faster build |
+| Native libraries stay inside the APK | Larger APK file, smaller installed size expected |
+| HTTP disk cache 40 MiB, media cache 32 MiB | Limits cache growth (one shared limit, not per container) |
 
-This is not yet a deeply stripped browser. Extensions, bookmarks, Tor, extra search engines, and other WebLibre UI/features remain present. Per-container identity is not included.
+Defaults for new installs (v0.2.0):
+- Google search, 30-day history, new containers start with cookie isolation on.
+- "Just browsing" shows containers and proxy controls, keeps the other optional features hidden, and installs no uBlock.
+- Manual proxy entry does not need expert mode.
 
-## Repository layout
+On first start choose **Just browsing**.
 
-The files must be uploaded with these paths:
+Not included yet: removing the code and remaining menu entries for extensions, bookmarks, Tor, extra search engines and profiles; per-container identity.
 
-```text
-.github/workflows/build.yml
-patch.py
-README.md
-```
-
-GitHub only recognizes the workflow when it is under `.github/workflows/`.
-
-## Build on GitHub Free
-
-A public repository is recommended: standard GitHub-hosted runners are free for public repositories. A private GitHub Free repository has limited included compute usage and may stop running when that allowance is exhausted.
-
-1. Create a new GitHub repository. A public repository is simplest for this build recipe.
-2. Upload the files from this repository, preserving the paths above.
-3. Create an Android signing key locally. Keep it safe; every future update must use the same key:
-
-   ```bash
-   keytool -genkeypair \
-     -keystore esha.jks \
-     -storetype JKS \
-     -alias esha \
-     -keyalg RSA \
-     -keysize 4096 \
-     -validity 10000
+## Build
+1. Create a GitHub repository and upload `patch.py` and `.github/workflows/build.yml`, keeping the paths.
+2. Create a signing key once. Keep the file and password: updates need the same key.
    ```
-
-4. Encode the key as one line. On Linux or macOS:
-
-   ```bash
+   keytool -genkeypair -keystore esha.jks -storetype JKS -alias esha -keyalg RSA -keysize 4096 -validity 10000
    base64 -w0 esha.jks
    ```
+3. Repository Settings > Secrets and variables > Actions: add `KEY_JKS` (the base64 output), `KEY_PASSWORD`, `KEY_ALIAS` (`esha`).
+4. Actions > Build WebLibre Lite > Run workflow. Download the `weblibre-lite-arm64` artifact.
 
-   On macOS, if `-w0` is unavailable, use:
+If the app crashes on start, rebuild with `extract_libs` checked.
 
-   ```bash
-   base64 esha.jks | tr -d '\n'
-   ```
-
-5. In the repository, open **Settings → Secrets and variables → Actions** and create these repository secrets:
-
-   - `KEY_JKS`: the complete base64 output
-   - `KEY_PASSWORD`: the keystore password
-   - `KEY_ALIAS`: `esha`
-
-6. Open **Actions → Build WebLibre Lite → Run workflow**.
-7. Leave `extract_libs` unchecked for the first attempt. If the resulting app crashes immediately, rerun with `extract_libs` checked.
-8. Leave `diagnostic` unchecked for normal use. Download the `weblibre-lite-arm64` artifact from the completed run.
-
-The APK is signed for installation and updates, but it is not published to Google Play by this workflow.
-
-## Security warnings
-
-Never commit `esha.jks`, its password, or any signing secret to the repository. Anyone who obtains the signing key can potentially publish updates that Android accepts as updates to your installed app.
-
-The diagnostic option creates a debuggable build. A person with ADB access may be able to inspect application data, including login-related data. Use it only for troubleshooting, then install a normal build signed with the same key.
-
-## Reproducibility
-
-The workflow pins the upstream WebLibre ref and verifies the expected upstream commit before applying the patch. It also pins the major build-tool versions used by the workflow. The upstream source remains subject to its AGPL-3.0 license; consult the upstream project for complete source and license notices before redistribution.
-
-## Measuring application data
-
-For a diagnostic build, after installing the package and using it until storage grows, connect with USB debugging enabled and run:
-
-```bash
+## Find what fills Data
+Build with `diagnostic` checked, install, use it until it grows, then with USB debugging on:
+```
 adb shell "run-as eu.esha.weblibrelite du -k . | sort -rn | head -40"
 ```
-
-Do not use a diagnostic build as the everyday installation.
+A diagnostic build lets anyone with adb access read your logins. Install a normal build over it afterwards (same key, data kept).
