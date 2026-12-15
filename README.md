@@ -2,8 +2,9 @@
 Changelog
 v0.1.0 (2026-12-14): first version. Build setup, size changes, measurement steps.
 v0.2.0 (2026-12-15): simpler defaults for new installs.
+v0.3.0 (2026-12-15): smaller proxy runtime.
 -->
-# WebLibre Lite v0.2.0
+# WebLibre Lite v0.3.0
 
 Patch set and cloud build for WebLibre v0.50.0-alpha-7 (AGPL-3.0). Not yet built or tested on a phone.
 
@@ -22,6 +23,8 @@ Defaults for new installs (v0.2.0):
 - Manual proxy entry does not need expert mode.
 
 On first start choose **Just browsing**.
+
+v0.3.0 builds the proxy runtime without NaiveProxy, QUIC (Hysteria, TUIC, DNS over QUIC or HTTP/3), WireGuard, gVisor and Clash API. Profiles of those types can still be created but will not connect. SOCKS5 and HTTP should be unaffected (not yet tested).
 
 Not included yet: removing the code and remaining menu entries for extensions, bookmarks, Tor, extra search engines and profiles; per-container identity.
 
