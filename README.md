@@ -17,6 +17,7 @@ The workflow builds `source/` as it is in this repository. It downloads no upstr
 | v0.2.0 | Google search default; 30-day history; new containers start with cookie isolation on; "Just browsing" shows containers and proxy controls and installs no uBlock; manual proxy entry without expert mode |
 | v0.3.0 | Proxy runtime built without NaiveProxy, QUIC, WireGuard, gVisor and Clash API |
 | v0.3.1 | Edits live in `source/`; workflow builds them directly |
+| v0.4.0 stage 4a | 64 features are hidden centrally in `GeneralSettings.isFeatureShown` through `liteHiddenFeatures`: bookmarks, bangs, WebLibre Search, extensions, uBlock, AI, RSS, Small Web, supporter, sync, send to device, web apps, reader mode, translation, QR, web push, unshortener, intent gatekeeper, remembered link rules, split view, tree tabs, sleep, freeze, strict and wildcard containers, tab groups and stacking modes, toolbar and menu customization, side panel, gestures, shortcut customization, isolated-tab options, screenshot protection, Tor, verbose logs, self-update. Code is not deleted. |
 | v0.4.0 stage 3 | One profile only, for every preset: the switcher is never offered, the profile list has no add-profile button and no startup prompt tile. The profile menu entry still opens this profile's lock, password and backup. Profile code is not deleted. |
 | v0.4.0 stage 2 | Bookmarks, extensions, extra search engines hidden (entry points removed, code stays): menu rows and extensions section, toolbar buttons, settings sections, search results module, engine chips, frequent bangs, bang and custom engine settings. |
 | v0.4.0 stage 1 | Tor and IPtProxy removed: no `libtor`, no tor-android, no GeoIP files (about 25 MB uncompressed), no IPtProxy or dnstt in the Go runtime. The `flutter_tor` package stays as an empty stub so the Dart code still compiles; Tor and pluggable transports always fail to start. |
@@ -43,6 +44,7 @@ To see all changes against upstream, compare `source/` with the upstream tag.
 | `.../contextual_toolbar/domain/entities/toolbar_button_spec.dart`, `presentation/toolbar_button_registry.dart` | v0.4.0 stage 2 |
 | `.../browser/presentation/widgets/tab_menu.dart`, `container_menu.dart` | v0.4.0 stage 2 |
 | `.../search/domain/providers/search_modules_view.dart`, `onboarding/domain/services/preset_bindings.dart` | v0.4.0 stage 2 |
+| `.../user/data/models/general_settings.dart` | v0.4.0 stage 4a |
 | `.../user/domain/providers.dart`, `user/domain/presentation/screens/profile_list.dart` | v0.4.0 stage 3 |
 | `.../settings/presentation/screens/settings.dart`, `browsing_settings.dart`, `search_settings.dart` | v0.4.0 stage 2 |
 
@@ -51,7 +53,7 @@ Repository secrets `KEY_JKS`, `KEY_PASSWORD` and `KEY_ALIAS` must exist (same si
 Actions > Build WebLibre Lite > Run workflow, then download the `weblibre-lite-arm64` artifact.
 
 ## Not done yet
-Remaining checklist removals (stage 4); per-container identity. The Tor screens are not deleted from the Dart code yet, only the native side is gone.
+Stage 4b: onboarding presets, popular sites, quotes, wallpaper, widgets, quick actions, share/export; per-container identity. The Tor screens are not deleted from the Dart code yet, only the native side is gone.
 The earlier `extract_libs` and `diagnostic` build options are gone with the patch step. A native-library crash on start would need a code change in `build.gradle` instead.
 
 On first start choose **Just browsing**.

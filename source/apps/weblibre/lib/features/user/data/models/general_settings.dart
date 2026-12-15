@@ -1,5 +1,6 @@
 // WebLibre Lite changelog
 // v0.2.0: Google search default, 30-day history.
+// v0.4.0 (stage 4a): liteHiddenFeatures hides 64 features in isFeatureShown.
 
 /*
  * Copyright (c) 2024-2026 Fabian Freund.
@@ -353,6 +354,75 @@ enum DeleteBrowsingDataType {
   permissions,
   downloads,
 }
+
+/// WebLibre Lite: features that are never shown, whatever the preset or the
+/// visibility switches say. Remove an entry here to bring a feature back.
+const Set<FeatureId> liteHiddenFeatures = {
+  FeatureId.libraryBookmarks,
+  FeatureId.libraryBookmarkOpenBehavior,
+  FeatureId.bangsChips,
+  FeatureId.bangsTypedAndBasicCustom,
+  FeatureId.bangsCustomFormatFlags,
+  FeatureId.searchWeblibreSearch,
+  FeatureId.extensionsUblockStarter,
+  FeatureId.extensionsUblockOptimizedFilters,
+  FeatureId.extensionsAddonManagement,
+  FeatureId.extensionsInstallSignedXpi,
+  FeatureId.extensionsFilterListSelection,
+  FeatureId.extensionsAllowUnsigned,
+  FeatureId.extensionsCustomCollection,
+  FeatureId.aiLocalAi,
+  FeatureId.aiContainerSuggestions,
+  FeatureId.discoverySmallWeb,
+  FeatureId.discoveryWanderConsoles,
+  FeatureId.feedsSubscribeRead,
+  FeatureId.feedsManualAndArchive,
+  FeatureId.accountSupporter,
+  FeatureId.backupSupporterEncryptedSettings,
+  FeatureId.backupSupporterPrefSnapshots,
+  FeatureId.syncFirefoxSync,
+  FeatureId.syncSendToDevice,
+  FeatureId.syncCustomServer,
+  FeatureId.webappsInstallBasic,
+  FeatureId.webappsStoragePicker,
+  FeatureId.webappsStorageFreshIsolated,
+  FeatureId.webappsStorageInheritIsolated,
+  FeatureId.webappsStorageContainer,
+  FeatureId.webappsMultiInstall,
+  FeatureId.contentReaderMode,
+  FeatureId.contentEnforceReaderMode,
+  FeatureId.contentTranslation,
+  FeatureId.contentQrScanner,
+  FeatureId.notificationsWebPush,
+  FeatureId.linksUnshortener,
+  FeatureId.linksIntentGatekeeper,
+  FeatureId.linksIntentGatekeeperManagement,
+  FeatureId.linksRememberedSiteRules,
+  FeatureId.tabsSplitView,
+  FeatureId.tabsTreeViewMode,
+  FeatureId.tabsHierarchyDisplay,
+  FeatureId.tabsChildTabCreation,
+  FeatureId.tabsSleep,
+  FeatureId.containerFreeze,
+  FeatureId.containerStrictMode,
+  FeatureId.containerWildcardAssignments,
+  FeatureId.layoutStackingContainerModes,
+  FeatureId.layoutStackingTabGroups,
+  FeatureId.layoutContextualToolbarAdvanced,
+  FeatureId.layoutMenuCustomization,
+  FeatureId.layoutAdaptiveSidePanel,
+  FeatureId.inputDrawnGestures,
+  FeatureId.inputTabSwipeRemap,
+  FeatureId.inputKeyboardShortcutCustomization,
+  FeatureId.tabsIsolatedUi,
+  FeatureId.connectionsIsolatedTabRouting,
+  FeatureId.linksIncomingPrivateIsolatedChoice,
+  FeatureId.securityScreenshotProtection,
+  FeatureId.connectionsTorBasic,
+  FeatureId.connectionsTorManual,
+  FeatureId.diagnosticsVerboseLogs,
+  FeatureId.appUpdates,
+};
 
 @CopyWith()
 @JsonSerializable(includeIfNull: true, constructor: 'withDefaults')
@@ -1375,6 +1445,7 @@ class GeneralSettings with FastEquatable {
   /// Whether [feature] is shown: always for locked and always-available rows,
   /// otherwise when every switch it needs is shown.
   bool isFeatureShown(FeatureId feature) =>
+      !liteHiddenFeatures.contains(feature) &&
       feature.policy.isShownWith(isVisibilitySwitchShown);
 
   /// Every feature shown with these settings.
