@@ -71,7 +71,7 @@ final Map<BrowserAction, List<KeyChord>> defaultKeyboardShortcuts = {
     _ctrl(LogicalKeyboardKey.f5),
   ],
   BrowserAction.newTab: [_ctrl(LogicalKeyboardKey.keyT)],
-  BrowserAction.newPrivateTab: [_ctrl(LogicalKeyboardKey.keyP, shift: true)],
+  BrowserAction.newPrivateTab: [], // WebLibre Lite v0.5.2: private tabs removed
   BrowserAction.closeTab: [
     _ctrl(LogicalKeyboardKey.keyW),
     _ctrl(LogicalKeyboardKey.f4),

@@ -1,3 +1,6 @@
+// WebLibre Lite changelog
+// v0.5.2: private tab entry removed.
+
 /*
  * Copyright (c) 2024-2026 Fabian Freund.
  *
@@ -98,7 +101,6 @@ class OpenInNewTab extends HookConsumerWidget {
     // that the main tile action already opens (the current tab's type).
     final alternativeTypes = <TabType>[
       TabType.regular,
-      TabType.private,
       if (settings.isolatedTabEntryPointsShown) TabType.isolated,
     ]..remove(currentTabMode.toTabType());
 

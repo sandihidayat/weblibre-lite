@@ -1,3 +1,6 @@
+// WebLibre Lite changelog
+// v0.5.2: Tor removed from the connection picker.
+
 /*
  * Copyright (c) 2024-2026 Fabian Freund.
  *
@@ -62,11 +65,6 @@ List<ProxyConnectionOption> proxyConnectionOptions(Ref ref) {
   final singboxProfiles = profilesAsync.value ?? const [];
 
   return [
-    ProxyConnectionOption(
-      id: const TorProxyConnectionId(),
-      title: torBrand,
-      profileType: null,
-    ),
     for (final profile in singboxProfiles)
       ProxyConnectionOption(
         id: profile.proxyConnection,

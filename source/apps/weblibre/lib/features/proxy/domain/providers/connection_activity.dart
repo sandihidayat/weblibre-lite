@@ -1,3 +1,6 @@
+// WebLibre Lite changelog
+// v0.5.2: torInUse always false (Tor removed).
+
 /*
  * Copyright (c) 2024-2026 Fabian Freund.
  *
@@ -60,26 +63,6 @@ bool anyConnectionActive(Ref ref) {
 /// category.
 @Riverpod()
 bool torInUse(Ref ref) {
-  // Every input is watched up front, never behind an early return, so each
-  // stays subscribed and loaded whichever one decides the answer.
-  final torActive = ref.watch(
-    torProxyServiceProvider.select(
-      (tor) => tor.value != null && (tor.value!.isRunning || tor.value!.isBusy),
-    ),
-  );
-  final settings = ref.watch(torSettingsWithDefaultsProvider);
-  final routed = !proxyConnectionUsage(
-    id: const TorProxyConnectionId(),
-    routingSettings: ref.watch(proxyRoutingSettingsWithDefaultsProvider),
-    containers:
-        ref.watch(
-          watchContainersWithCountProvider.select((value) => value.value),
-        ) ??
-        const [],
-  ).isUnused;
-
-  return torActive ||
-      settings.autostart ||
-      settings != TorSettings.withDefaults() ||
-      routed;
+  // WebLibre Lite: Tor is removed, it is never in use.
+  return false;
 }

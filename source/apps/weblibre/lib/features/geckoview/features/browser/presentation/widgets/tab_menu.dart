@@ -944,7 +944,7 @@ class _TabStateRow extends HookConsumerWidget {
     final keepAwakeOffered = ref.watch(isTabKeepAwakeOfferedProvider(tabId));
     final sleepShown = ref.watch(
       generalSettingsWithDefaultsProvider.select(
-        (settings) => settings.isFeatureShown(FeatureId.tabsSleep),
+        (settings) => false, // WebLibre Lite v0.5.2: sleep removed
       ),
     );
 

@@ -132,7 +132,7 @@ class ContainerMenu extends HookConsumerWidget {
     this.enableCloseTabs = true,
     this.enableCloseFilteredTabs = false,
     this.enableBookmarkAll = false,
-    this.enableFreeze = true,
+    this.enableFreeze = false,
     this.enableAssignedSites = false,
     this.enableClearData = true,
     this.enableEdit = false,
@@ -149,7 +149,7 @@ class ContainerMenu extends HookConsumerWidget {
     );
     final sleepShown = ref.watch(
       generalSettingsWithDefaultsProvider.select(
-        (settings) => settings.isFeatureShown(FeatureId.tabsSleep),
+        (settings) => false, // WebLibre Lite v0.5.2: sleep removed
       ),
     );
 

@@ -1,3 +1,6 @@
+// WebLibre Lite changelog
+// v0.5.2: launcher quick actions cleared.
+
 /*
  * Copyright (c) 2024-2026 Fabian Freund.
  *
@@ -532,29 +535,8 @@ class _BrowserViewState extends ConsumerState<BrowserView>
                           }
                         });
 
-                        final settings = ref.read(
-                          generalSettingsWithDefaultsProvider,
-                        );
-                        await quickActions.setShortcutItems([
-                          ShortcutItem(
-                            type: 'new_tab',
-                            localizedTitle: l10n.browser_quickActionNewTab,
-                            icon: 'mdi_icon_tab',
-                          ),
-                          ShortcutItem(
-                            type: 'new_private_tab',
-                            localizedTitle:
-                                l10n.browser_quickActionNewPrivateTab,
-                            icon: 'mdi_icon_domino_mask',
-                          ),
-                          if (settings.isolatedTabEntryPointsShown)
-                            ShortcutItem(
-                              type: 'new_isolated_tab',
-                              localizedTitle:
-                                  l10n.browser_quickActionNewIsolatedTab,
-                              icon: 'mdi_icon_snowflake',
-                            ),
-                        ]);
+                        // WebLibre Lite v0.5.2: no launcher quick actions.
+                        await quickActions.clearShortcutItems();
                       }
                     },
                   ),

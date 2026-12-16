@@ -1,3 +1,6 @@
+// WebLibre Lite changelog
+// v0.5.2: tab type filter bar never shown.
+
 /*
  * Copyright (c) 2024-2026 Fabian Freund.
  *
@@ -52,6 +55,8 @@ TabTypeFilter _filterFor(TabMode tabMode) => switch (tabMode) {
 /// synced tabs, which have no kind.
 @Riverpod()
 bool tabTypeFilterBarVisible(Ref ref, TabsViewMode tabsViewMode) {
+  // WebLibre Lite: every tab is regular, so there is nothing to filter.
+  if (tabsViewMode == tabsViewMode) return false;
   if (tabsViewMode == TabsViewMode.tree) return false;
 
   final isSyncedScope = ref.watch(

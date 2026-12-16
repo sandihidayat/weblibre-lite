@@ -1,3 +1,6 @@
+// WebLibre Lite changelog
+// v0.5.2: Tor toggle removed from the web search options row.
+
 /*
  * Copyright (c) 2024-2026 Fabian Freund.
  *
@@ -1341,7 +1344,6 @@ class _WebSearchOptionsRow extends StatelessWidget {
           child: const Row(
             children: [
               WebSearchStatusChip(),
-              RouteThroughTorToggle(),
               SizedBox(width: 8),
               SearchModeSelector(),
               SizedBox(width: 8),

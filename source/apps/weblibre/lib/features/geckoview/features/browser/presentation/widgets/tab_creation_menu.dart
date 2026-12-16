@@ -1,3 +1,6 @@
+// WebLibre Lite changelog
+// v0.5.2: private tab entry removed.
+
 /*
  * Copyright (c) 2024-2026 Fabian Freund.
  *
@@ -70,16 +73,6 @@ class TabCreationMenu extends HookConsumerWidget {
             leadingIcon: const Icon(MdiIcons.fileTree),
             child: Text(l10n.browser_menuAddChildTab),
           ),
-        MenuItemButton(
-          onPressed: () async {
-            await const SearchRoute(tabType: TabType.private).push(context);
-          },
-          leadingIcon: Icon(
-            MdiIcons.dominoMask,
-            color: AppColors.of(context).privateTabPurple,
-          ),
-          child: Text(l10n.browser_menuAddPrivateTab),
-        ),
         if (showIsolatedTabUi)
           MenuItemButton(
             onPressed: () async {

@@ -1,4 +1,5 @@
 // WebLibre Lite changelog
+// v0.5.2: more rows hidden (reader, translate, QR, send to device, split view, gestures, feeds, small web, top sites, sleep, private and isolated clone, sync, profile row).
 // v0.4.0 (stage 2): bookmark and search-engine (bangs) rows and the extensions section are never shown (liteRemovedMenuItems, liteRemovedMenuSections).
 
 /*
@@ -37,6 +38,21 @@ const Set<MenuItemType> liteRemovedMenuItems = {
   MenuItemType.addBookmark,
   MenuItemType.bookmarks,
   MenuItemType.bangs,
+  MenuItemType.readerMode,
+  MenuItemType.translatePage,
+  MenuItemType.showQrCode,
+  MenuItemType.sendToDevice,
+  MenuItemType.splitView,
+  MenuItemType.gestures,
+  MenuItemType.fetchFeeds,
+  MenuItemType.feeds,
+  MenuItemType.smallWeb,
+  MenuItemType.pinTopSite,
+  MenuItemType.sleepTab,
+  MenuItemType.clonePrivateTab,
+  MenuItemType.cloneIsolatedTab,
+  MenuItemType.syncNow,
+  MenuItemType.profileSwitch,
 };
 const Set<MenuSectionType> liteRemovedMenuSections = {
   MenuSectionType.extensions,

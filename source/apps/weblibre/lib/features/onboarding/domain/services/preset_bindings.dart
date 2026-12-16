@@ -1,4 +1,7 @@
 // WebLibre Lite changelog
+// v0.5.2: quick actions and history highlights no longer offered.
+
+// WebLibre Lite changelog
 // v0.4.0 (stage 4b): calm new-tab layout no longer lists recentArticles and quote.
 // v0.4.0 (stage 2): calm new-tab layout no longer lists frequentBangs.
 
@@ -450,7 +453,6 @@ const calmNewTabLayout = <({SearchModuleType type, bool visible})>[
   (type: SearchModuleType.recentSearches, visible: true),
   (type: SearchModuleType.recentTabs, visible: true),
   (type: SearchModuleType.recentHistory, visible: true),
-  (type: SearchModuleType.historyHighlights, visible: false),
   (type: SearchModuleType.containers, visible: false),
   (type: SearchModuleType.actions, visible: false),
 ];
