@@ -1,4 +1,5 @@
 // WebLibre Lite changelog
+// v0.5.1: ContainerIdentityListScreen (Settings entry point).
 // v0.5.0: new. Per-container identity: data model, MethodChannel repository
 // (talks to IdentityFeature.kt) and the settings screen. Hand-written on
 // purpose: no code generation, no l10n keys, plain strings.
@@ -8,6 +9,8 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:weblibre/features/geckoview/features/tabs/domain/providers.dart';
 
 const _channel = MethodChannel('eu.esha/identity');
 
@@ -295,6 +298,53 @@ class ContainerIdentityScreen extends HookWidget {
                 ),
               ],
             ),
+    );
+  }
+}
+
+/// Settings entry point: every container that has its own identity scope.
+class ContainerIdentityListScreen extends ConsumerWidget {
+  const ContainerIdentityListScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final containers = ref.watch(watchContainersProvider);
+
+    return Scaffold(
+      appBar: AppBar(title: const Text('Container identity')),
+      body: containers.when(
+        loading: () => const Center(child: CircularProgressIndicator()),
+        error: (e, _) => Center(child: Text('$e')),
+        data: (list) {
+          if (list.isEmpty) {
+            return const Center(child: Text('No containers yet.'));
+          }
+          return ListView(
+            children: [
+              for (final c in list)
+                ListTile(
+                  leading: Icon(Icons.circle, color: c.color),
+                  title: Text(c.name ?? 'Container'),
+                  subtitle: Text(
+                    c.metadata.contextualIdentity == null
+                        ? 'Needs cookie isolation (container settings)'
+                        : 'Timezone, language, WebRTC, fingerprint',
+                  ),
+                  trailing: const Icon(Icons.chevron_right),
+                  enabled: c.metadata.contextualIdentity != null,
+                  onTap: () => Navigator.of(context).push<void>(
+                    MaterialPageRoute<void>(
+                      builder: (_) => ContainerIdentityScreen(
+                        contextId: c.metadata.contextualIdentity!,
+                        containerName: c.name ?? 'Container',
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          );
+        },
+      ),
     );
   }
 }

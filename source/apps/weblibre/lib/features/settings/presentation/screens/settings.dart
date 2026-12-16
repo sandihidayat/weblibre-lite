@@ -1,5 +1,6 @@
 // WebLibre Lite changelog
 // v0.4.0 (stage 2): extensions category removed from settings.
+// v0.5.1: also removed Feature control, Home, Gestures, Keyboard shortcuts, Toolbar layout, Notifications, Account, Sync and the Tor subscreen; added Container identity.
 
 /*
  * Copyright (c) 2024-2026 Fabian Freund.
@@ -32,6 +33,7 @@ import 'package:weblibre/features/app_update/domain/providers.dart';
 import 'package:weblibre/features/app_update/presentation/screens/app_update_settings.dart';
 import 'package:weblibre/features/geckoview/features/open_link_tools/presentation/screens/url_cleaner_settings.dart';
 import 'package:weblibre/features/gestures/presentation/screens/gesture_behavior_screen.dart';
+import 'package:weblibre/features/container_identity/container_identity.dart';
 import 'package:weblibre/features/gestures/presentation/screens/gesture_feedback_screen.dart';
 import 'package:weblibre/features/proxy/presentation/screens/proxy_routing_settings.dart';
 import 'package:weblibre/features/settings/domain/providers/pending_settings_highlight.dart';
@@ -162,14 +164,6 @@ _CategoryGroups _buildCategories(
       ],
     ),
     _SettingsCategoryDefinition(
-      title: l10n.settings_categoryFeatureControlTitle,
-      subtitle: l10n.settings_categoryFeatureControlSubtitle,
-      icon: Icons.visibility_outlined,
-      keywords: settingsKeywords(l10n.settings_categoryFeatureControlKeywords),
-      sections: featureControlSettingsSections(context),
-      onTap: (context) => const FeatureControlSettingsRoute().push(context),
-    ),
-    _SettingsCategoryDefinition(
       title: l10n.settings_categoryBrowsingTitle,
       subtitle: l10n.settings_categoryBrowsingSubtitle,
       icon: MdiIcons.compassOutline,
@@ -184,63 +178,19 @@ _CategoryGroups _buildCategories(
         ),
       ],
     ),
+    // WebLibre Lite v0.5.1: per-container identity entry point.
     _SettingsCategoryDefinition(
-      title: l10n.settings_categoryHomeNewTabTitle,
-      subtitle: l10n.settings_categoryHomeNewTabSubtitle,
-      icon: MdiIcons.homeOutline,
-      keywords: settingsKeywords(l10n.settings_categoryHomeNewTabKeywords),
-      sections: homeSettingsSections(context),
-      onTap: (context) => const HomeSettingsRoute().push(context),
-    ),
-    _SettingsCategoryDefinition(
-      title: l10n.settings_categoryGesturesTitle,
-      feature: FeatureId.inputDrawnGestures,
-      subtitle: l10n.settings_categoryGesturesSubtitle,
-      icon: MdiIcons.gestureSwipe,
-      keywords: settingsKeywords(l10n.settings_categoryGesturesKeywords),
-      onTap: (context) => GestureSettingsRoute().push(context),
-      subscreens: [
-        _SettingsSubscreen(
-          title: l10n.gestures_behaviorTimingTitle,
-          sections: gestureBehaviorSections(context),
-          open: (context) => Navigator.of(context).push(
-            MaterialPageRoute<void>(
-              builder: (_) => const GestureBehaviorScreen(),
-            ),
-          ),
-          feature: FeatureId.inputDrawnGestures,
-        ),
-        _SettingsSubscreen(
-          title: l10n.gestures_feedbackTitle,
-          sections: gestureFeedbackSections(context),
-          open: (context) => Navigator.of(context).push(
-            MaterialPageRoute<void>(
-              builder: (_) => const GestureFeedbackScreen(),
-            ),
-          ),
-          feature: FeatureId.inputDrawnGestures,
-        ),
-      ],
-    ),
-    _SettingsCategoryDefinition(
-      title: l10n.settings_categoryKeyboardShortcutsTitle,
-      subtitle: l10n.settings_categoryKeyboardShortcutsSubtitle,
-      icon: MdiIcons.keyboardOutline,
+      title: 'Container identity',
+      subtitle: 'Timezone, language, WebRTC and fingerprint per container',
+      icon: Icons.fingerprint,
       keywords: settingsKeywords(
-        l10n.settings_categoryKeyboardShortcutsKeywords,
+        'identity timezone language location webrtc fingerprint container',
       ),
-      onTap: (context) => const KeyboardShortcutSettingsRoute().push(context),
-    ),
-    _SettingsCategoryDefinition(
-      title: l10n.settings_categoryToolbarLayoutTitle,
-      subtitle: l10n.settings_categoryToolbarLayoutSubtitle,
-      icon: MdiIcons.viewDashboardOutline,
-      keywords: settingsKeywords(l10n.settings_categoryToolbarLayoutKeywords),
-      sections: [
-        ...toolbarLayoutSettingsSections(context),
-        ...menuLayoutSettingsSections(context),
-      ],
-      onTap: (context) => ToolbarLayoutSettingsRoute().push(context),
+      onTap: (context) => Navigator.of(context).push<void>(
+        MaterialPageRoute<void>(
+          builder: (_) => const ContainerIdentityListScreen(),
+        ),
+      ),
     ),
     _SettingsCategoryDefinition(
       title: l10n.settings_categoryWebContentTitle,
@@ -249,14 +199,6 @@ _CategoryGroups _buildCategories(
       keywords: settingsKeywords(l10n.settings_categoryWebContentKeywords),
       sections: webContentSettingsSections(context),
       onTap: (context) => WebContentSettingsRoute().push(context),
-    ),
-    _SettingsCategoryDefinition(
-      title: l10n.settings_categoryNotificationsTitle,
-      subtitle: l10n.settings_categoryNotificationsSubtitle,
-      icon: MdiIcons.bellBadgeOutline,
-      keywords: settingsKeywords(l10n.settings_categoryNotificationsKeywords),
-      sections: webPushSettingsSections(context),
-      onTap: (context) => WebPushSettingsRoute().push(context),
     ),
     _SettingsCategoryDefinition(
       title: l10n.settings_categorySearchTitle,
@@ -305,33 +247,11 @@ _CategoryGroups _buildCategories(
           feature: FeatureId.connectionsGlobalRouting,
           keptWhen: KeptWhen.globalRouteInUse,
         ),
-        _SettingsSubscreen(
-          title: l10n.tor_proxyLabel(torBrand),
-          sections: torProxySettingsSections(l10n),
-          open: (context) => const TorProxyRoute().push(context),
-          feature: FeatureId.connectionsTorBasic,
-          keptWhen: KeptWhen.torInUse,
-        ),
       ],
     ),
   ];
 
   final services = [
-    _SettingsCategoryDefinition(
-      title: l10n.settings_categoryAccountTitle,
-      subtitle: l10n.settings_categoryAccountSubtitle,
-      icon: Icons.account_circle_outlined,
-      keywords: settingsKeywords(l10n.settings_categoryAccountKeywords),
-      onTap: (context) => AccountSettingsRoute().push(context),
-    ),
-    _SettingsCategoryDefinition(
-      title: l10n.settings_categorySyncTitle,
-      subtitle: l10n.settings_categorySyncSubtitle,
-      icon: Icons.sync,
-      keywords: settingsKeywords(l10n.settings_categorySyncKeywords),
-      sections: syncSettingsSearchSections(context),
-      onTap: (context) => SyncSettingsRoute().push(context),
-    ),
     _SettingsCategoryDefinition(
       title: l10n.settings_categoryAdvancedTitle,
       subtitle: l10n.settings_categoryAdvancedSubtitle,
